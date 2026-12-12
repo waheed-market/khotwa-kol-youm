@@ -512,11 +512,14 @@ var view="day";   /* تفتح على صفحة اليوم بتاريخ النها
    على آيفون navigator.standalone لا يتحقق إلا من أيقونة الشاشة
    الرئيسية، فهو دليل كافٍ لوحده. */
 function isStandaloneDisplay(){
+  /* standalone بس: ملف التثبيت display:standalone، فالنسخة المثبتة
+     هتظهر standalone دايمًا. أوضاع minimal-ui وغيرها ممكن تظهر في
+     متصفحات مدمجة جوه تطبيقات تانية من غير ما يكون التطبيق متثبت
+     أصلًا، ولو اعتبرناها تثبيت هيختفي زر التثبيت عن اللي لسه
+     ما ثبّتش ومش هيعرف يثبّت. */
   try{
-    return !!((window.matchMedia&&(
-      window.matchMedia("(display-mode: standalone)").matches||
-      window.matchMedia("(display-mode: minimal-ui)").matches||
-      window.matchMedia("(display-mode: window-controls-overlay)").matches))||
+    return !!((window.matchMedia&&
+      window.matchMedia("(display-mode: standalone)").matches)||
       window.navigator.standalone===true);
   }catch(e){return false}
 }
@@ -808,17 +811,14 @@ function coverHTML(subtitle,actionHTML,subtitleClass){
     (actionHTML||"")+
   '</div><div class="cover-pattern"></div></section>';
 }
-function vGate(){
-  return '<div class="gate">'+
-  coverHTML("خطوة واحدة وتبدأ يومك",
-    '<div class="cover-action">'+
-      '<button class="btn gate-cta" type="button" id="gate-install">ثبّت «خطوة كل يوم» على موبايلك</button>'+
-      '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وهتكمل من هناك على تاريخ النهاردة.</div>'+
-    '</div>',"cover-tagline")+
-  '<section class="card" style="text-align:center">'+
-    '<h2>طريقة التثبيت</h2>'+
-    '<p class="lede">اضغط زر التثبيت اللي فوق، ولو ما ظهرتش رسالة التثبيت اتبع الخطوات حسب موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس، وبعدها افتح «خطوة كل يوم» من أيقونتها على الشاشة الرئيسية.</p>'+
-    '<div class="gate-steps" id="gate-steps">'+
+function installCtaHTML(){
+  return '<div class="cover-action">'+
+    '<button class="btn gate-cta" type="button" id="gate-install">ثبّت «خطوة كل يوم» على موبايلك</button>'+
+    '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وهتكمل من هناك على تاريخ النهاردة.</div>'+
+  '</div>';
+}
+function installStepsHTML(){
+  return '<div class="gate-steps" id="gate-steps">'+
       '<div class="gate-step"><h3>أندرويد (كروم)</h3><ol>'+
         '<li>اضغط زر «ثبّت خطوة كل يوم» اللي فوق، ولو ظهرت لك رسالة تثبيت وافق عليها.</li>'+
         '<li>لو ما ظهرتش، اضغط زر القائمة ⋮ أعلى المتصفح.</li>'+
@@ -831,23 +831,35 @@ function vGate(){
         '<li>اضغط «إضافة».</li>'+
         '<li>افتح «خطوة كل يوم» من أيقونتها الجديدة على الشاشة الرئيسية.</li>'+
       '</ol></div>'+
-    '</div>'+
+    '</div>';
+}
+function vGate(){
+  return '<div class="gate">'+
+  coverHTML("خطوة واحدة وتبدأ يومك",installCtaHTML(),"cover-tagline")+
+  '<section class="card" style="text-align:center">'+
+    '<h2>طريقة التثبيت</h2>'+
+    '<p class="lede">اضغط زر التثبيت اللي فوق، ولو ما ظهرتش رسالة التثبيت اتبع الخطوات حسب موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس، وبعدها افتح «خطوة كل يوم» من أيقونتها على الشاشة الرئيسية.</p>'+
+    installStepsHTML()+
     '<p class="note" style="margin-top:16px">على الكمبيوتر: اضغط أيقونة التثبيت في شريط العنوان، وبعدين افتح «خطوة كل يوم» من أيقونتها.</p>'+
   '</section>'+themeCardHTML()+'</div>';
 }
-/* الرابط فُتح بعد التثبيت ففتح النسخة المثبتة: لا تسجيل هنا أبدًا،
-   ومفيش أي زر يودّي للتسجيل من الصفحة دي. التسجيل يظهر فقط عند
-   الفتح من أيقونة الشاشة الرئيسية بعد التثبيت (علامة from=home).
-   لو التثبيت قديم والأيقونة نفسها بتجيب الرسالة دي، الحل إعادة
-   التثبيت من الرابط مرة واحدة عشان الأيقونة تاخد العلامة. */
+/* الرابط فُتح بوضع التطبيق من غير علامة الأيقونة: لا تسجيل هنا
+   أبدًا، ومفيش أي زر يودّي للتسجيل من الصفحة دي. التسجيل يظهر فقط
+   عند الفتح من أيقونة الشاشة الرئيسية بعد التثبيت (علامة from=home).
+   لكن الصفحة دي مش لازم تبقى طريق مقفول: اللي لسه ما ثبّتش، أو
+   حذف الأيقونة وبقيت نسخة قديمة متثبتة من غير أيقونة، لازم يلاقي
+   زر التثبيت وخطواته هنا عشان يعرف يثبّت أصلًا. عشان كده زر
+   التثبيت ظاهر تحت «خطوة واحدة وتبدأ يومك» زي صفحة الرابط بالظبط،
+   ومعاه خطوات التثبيت وحل حذف النسخة القديمة لو الأيقونة مش موجودة. */
 function vOpenFromIcon(){
   return '<div class="gate">'+
-  coverHTML("خطوة واحدة وتبدأ يومك",null,"cover-tagline")+
+  coverHTML("خطوة واحدة وتبدأ يومك",installCtaHTML(),"cover-tagline")+
   '<section class="card" style="text-align:center">'+
-    '<h2>«خطوة كل يوم» متثبتة على موبايلك ✓</h2>'+
-    '<p class="lede">أنت فاتح دلوقتي من <b>الرابط</b>، والرابط ده للتثبيت بس. <b>صفحة التسجيل والأجندة بيظهروا بعد التثبيت</b> لما تفتح التطبيق من أيقونته على الشاشة الرئيسية.</p>'+
-    '<p class="lede">اقفل الصفحة دي، وافتح «خطوة كل يوم» من أيقونتها على الشاشة الرئيسية، وهتلاقي التسجيل هناك على طول.</p>'+
-    '<p class="note">لو فتحت من الأيقونة وظهرت لك نفس الرسالة دي، يبقى التثبيت قديم: احذف التطبيق من موبايلك وثبّته من جديد من الرابط مرة واحدة، وبعدها الأيقونة هتفتح على التسجيل والأجندة مباشرة.</p>'+
+    '<h2>ثبّت «خطوة كل يوم» على موبايلك</h2>'+
+    '<p class="lede">لو لسه ما ثبّتهاش، اضغط زر <b>التثبيت</b> اللي فوق، ولو ما ظهرتش رسالة التثبيت اتبع الخطوات اللي تحت حسب موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس.</p>'+
+    '<p class="lede">ولو هي متثبتة عندك فعلًا، اقفل الصفحة دي وافتحها من <b>أيقونتها على الشاشة الرئيسية</b>: الرابط ده للتثبيت بس، و<b>صفحة التسجيل والأجندة بيظهروا بعد التثبيت</b> لما تفتح التطبيق من أيقونته.</p>'+
+    installStepsHTML()+
+    '<p class="note" style="margin-top:16px">لو مش لاقي أيقونة «خطوة كل يوم» على الشاشة الرئيسية وزر التثبيت ما عملش حاجة، يبقى فيه نسخة قديمة متثبتة من غير أيقونة: احذفها من <b>إعدادات الموبايل ← التطبيقات ← «خطوة كل يوم» ← إلغاء التثبيت</b>، وبعدين افتح الرابط تاني من كروم واضغط زر التثبيت، وبعدها الأيقونة الجديدة هتفتح على التسجيل والأجندة مباشرة.</p>'+
   '</section></div>';
 }
 function vRegister(){
@@ -1868,7 +1880,9 @@ function installFlow(){
   }else if(!INSTALLED){
     var steps=document.getElementById("gate-steps");
     if(steps)steps.scrollIntoView({behavior:"smooth",block:"start"});
-    toast("اتبع خطوات التثبيت حسب موبايلك");
+    toast(VIA_LINK_STANDALONE?
+      "اتبع خطوات التثبيت اللي تحت، ولو مش لاقي الأيقونة احذف النسخة القديمة من الإعدادات وثبّت من جديد":
+      "اتبع خطوات التثبيت حسب موبايلك");
   }else{
     document.getElementById("install-modal").classList.add("open");
   }
