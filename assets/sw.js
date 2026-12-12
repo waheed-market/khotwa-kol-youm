@@ -1,4 +1,4 @@
-const CACHE="khotwa-kol-youm-v1";
+const CACHE="khotwa-kol-youm-v2";
 self.addEventListener("install",e=>{self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
