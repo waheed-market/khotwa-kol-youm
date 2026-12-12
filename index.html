@@ -300,6 +300,24 @@ input[type=tel]{direction:ltr;text-align:end}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+/* ---------- ملاحظة الاقتراحات والشكاوى (تظهر بعد التثبيت) ---------- */
+.feedback-note{max-width:1080px;margin:0 auto;padding:0 14px 28px}
+body.gate-mode .feedback-note{display:none}
+.feedback-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--paper);border:2px solid var(--gold);border-radius:18px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.feedback-ic{width:52px;height:52px;flex:none;border-radius:50%;background:#0f7a3d;
+  display:grid;place-items:center}
+.feedback-txt{flex:1;min-width:220px}
+.feedback-txt h2{font-size:20px;margin:0 0 4px;color:var(--red)}
+.feedback-txt p{margin:0;line-height:1.9;font-size:16px}
+.feedback-txt p b{color:var(--red)}
+.feedback-btn{min-height:52px;padding:12px 24px;border-radius:999px;background:#0f7a3d;
+  color:#fff;font-weight:900;font-size:16px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.feedback-btn .num{direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.feedback-btn{width:100%}}
+
 /* ---------- install gate (قبل التثبيت) ---------- */
 body.gate-mode{padding-bottom:24px}
 body.gate-mode .sticky-head{display:none}
@@ -346,6 +364,17 @@ body.installed .install-only{display:none!important}
 </div>
 
 <main class="wrap" id="app" aria-live="polite"></main>
+
+<footer class="feedback-note no-print" aria-label="ملاحظة للاقتراحات والشكاوى">
+  <div class="feedback-in">
+    <span class="feedback-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+    <div class="feedback-txt">
+      <h2>ملاحظة مهمة 📩</h2>
+      <p>لو في أي <b>اقتراح أو شكوى</b> عن «خطوة كل يوم»، برجاء إرسالها لي على <b>الواتساب</b> — رأيك يهمني وبيساعدني أطوّر التطبيق ليك. — وحيد رضا</p>
+    </div>
+    <a class="feedback-btn" href="https://wa.me/201018825854?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%2F%20%D8%B4%D9%83%D9%88%D9%89%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%C2%AB%D8%AE%D8%B7%D9%88%D8%A9%20%D9%83%D9%84%20%D9%8A%D9%88%D9%85%C2%BB%3A%20" target="_blank" rel="noopener">إرسال على الواتساب <span class="num">01018825854</span></a>
+  </div>
+</footer>
 
 <div class="modal" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
   <div class="modal-box">
