@@ -214,7 +214,6 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 .navitem svg{width:22px;height:22px}
 .navitem[aria-current=page]{color:var(--gold)}
 .navitem[aria-current=page] span{color:var(--on-dark)}
-body.needs-register .topnav{display:none}
 
 /* ---------- prayer times & adhkar ---------- */
 .prayer-rows{display:flex;flex-direction:column}
@@ -247,15 +246,7 @@ body.needs-register .topnav{display:none}
   border:1.5px solid var(--line);background:var(--field);font-weight:800;font-size:16px}
 .adhkar-open small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
 
-/* ---------- التسجيل واختيار الألوان ---------- */
-.reg-box{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--field);text-align:start;margin-top:18px}
-.reg-box h3{color:var(--red);font-size:20px}
-.reg-ok{display:none;margin-bottom:14px;padding:12px 14px;border:1.5px solid var(--ok);
-  border-radius:14px;font-weight:800;line-height:1.9}
-.reg-ok.show{display:block}
-.reg-err{display:none;color:var(--red);font-weight:800;line-height:1.8;margin:8px 0 0}
-.reg-err.show{display:block}
-input[type=tel]{direction:ltr;text-align:end}
+/* ---------- اختيار الألوان ---------- */
 .theme-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 @media(max-width:640px){.theme-presets{grid-template-columns:1fr 1fr}}
 .preset{min-height:64px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);
@@ -501,14 +492,14 @@ var state={fields:{},toggles:{},theme:{primary:"#b3202c",accent:"#b8862b",dark:"
   expenses:{},goals:[{title:"",progress:0},{title:"",progress:0},{title:"",progress:0}],
   achievements:[""]};
 var view="day";   /* تفتح على صفحة اليوم بتاريخ النهاردة */
-/* بوابة التثبيت: صفحة التسجيل والأجندة كاملة يظهروا فقط عند الفتح
-   من أيقونة الشاشة الرئيسية بعد التثبيت، ومش من الرابط أبدًا.
+/* بوابة التثبيت: الأجندة كاملة تظهر فقط عند الفتح من أيقونة الشاشة
+   الرئيسية بعد التثبيت، ومش من الرابط أبدًا، وتفتح مباشرة على صفحة
+   «اليوم» من غير أي تسجيل — لا أول مرة ولا كل مرة.
    ملحوظة مهمة: بعد التثبيت على أندرويد، الضغط على الرابط نفسه ممكن
    يفتح النسخة المثبتة بوضع standalone، فالوضع لوحده مش دليل إن الفتح
    كان من الأيقونة. عشان كده start_url في ملف التثبيت فيه علامة
    from=home لا توجد في رابط العملاء: الأيقونة تفتح بالعلامة فتظهر
-   صفحة التسجيل، والرابط يفتح من غيرها فلا تظهر صفحة التسجيل أبدًا
-   (تظهر بدالها رسالة تفتح التطبيق من أيقونته).
+   الأجندة على طول، والرابط يفتح من غيرها فتظهر صفحة التثبيت بس.
    على آيفون navigator.standalone لا يتحقق إلا من أيقونة الشاشة
    الرئيسية، فهو دليل كافٍ لوحده. */
 function isStandaloneDisplay(){
@@ -563,7 +554,7 @@ function toast(msg){
 }
 
 /* ================= إشعار «ابدأ يومك» =================
-   بعد التثبيت والتسجيل، أول مرة العميل يفتح «خطوة كل يوم» في اليوم
+   بعد التثبيت، أول مرة العميل يفتح «خطوة كل يوم» في اليوم
    يظهر له إشعار جوه التطبيق: «ابدأ يومك…» وبعده ذكر عشوائي من الأذكار
    النبوية الصحيحة، وبيتغير كل يوم (مش بيكرر ذكر اليوم اللي قبله).
    بيظهر مرة واحدة بس في اليوم: تاريخ آخر ظهور بيتسجل على جهاز العميل
@@ -612,7 +603,7 @@ function dailyRemember(dateKey,idx){
 }
 /* يرجع true لو الإشعار ظهر فعلًا */
 function maybeShowDailyDhikr(){
-  if(!INSTALLED||!registeredPhone())return false;
+  if(!INSTALLED)return false;
   var t=todayParts(),todayKey=key(t.y,t.m,t.d);
   if(dailyShownInSession===todayKey)return false;
   var stored=dailyStored();
@@ -641,9 +632,11 @@ function closeDailyDhikr(){
   document.getElementById("daily-modal").classList.remove("open");
 }
 
-/* ================= التسجيل برقم التليفون واختيار الألوان =================
-   التسجيل على جهاز العميل نفسه، وملف النسخة هو وسيلة الاسترجاع
-   لو اتحذف التطبيق ونزل تاني (الرقم لوحده من غير الملف لا يسترجع البيانات). */
+/* ================= اختيار الألوان =================
+   مفيش أي خطوة تسجيل: بعد التثبيت والفتح من الأيقونة تفتح الأجندة
+   مباشرة على صفحة «اليوم». البيانات والنسخة الاحتياطية على جهاز
+   العميل نفسه زي ما هي، وملف النسخة هو وسيلة الاسترجاع لو اتحذف
+   التطبيق ونزل تاني. */
 var THEME_PRESETS=[
  ["وحيد ماركت","#b3202c","#b8862b","#14100e"],
  ["أزرق ملكي","#1d4ed8","#0ea5e9","#0b1e3a"],
@@ -673,41 +666,6 @@ function applyTheme(){
   st.setProperty("--on-dark",onColor(dark)==="#ffffff"?"#f5ecd7":"#1c1408");
   var meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.setAttribute("content",dark);
-}
-function normalizePhone(v){
-  var d=String(v||"").replace(/[\s\-()]/g,"");
-  if(d.indexOf("0020")===0)d="+20"+d.slice(4);
-  else if(d.indexOf("20")===0&&d.length===12)d="+"+d;
-  return d;
-}
-function validPhone(v){
-  var d=normalizePhone(v);
-  if(/^01[0125]\d{8}$/.test(d))return true;
-  return /^\+\d{10,15}$/.test(d);
-}
-function registeredPhone(){
-  var ph=fld("owner:phone");
-  return validPhone(ph)?normalizePhone(ph):"";
-}
-function registerFormHTML(){
-  var ph=registeredPhone();
-  return '<div class="reg-box"><h3>'+(ph?"أنت مسجل برقم تليفونك ✓":"سجّل برقم تليفونك")+"</h3>"+
-    '<p class="lede" style="margin-bottom:12px"><b>بياناتك لا يتم إرسالها إلى أي جهة</b> — هي لحفظ نسختك فقط على تليفونك فقط. '+
-    'التسجيل برقم تليفونك على جهازك، عشان نسختك تبقى مربوطة برقمك. '+
-    'بعد التسجيل نزّل <b>ملف النسخة</b> واحفظه في مكان آمن: لو حذفت التطبيق ونزّلته تاني، هتسترجع نسختك كلها من الملف ده. '+
-    'خلي بالك: الرقم لوحده من غير ملف النسخة مش هيرجّع بياناتك، فاحتفظ بالملف.</p>'+
-    (ph?'<div class="reg-ok show">رقمك المسجل: <span dir="ltr">'+esc(ph)+"</span><br>"+
-      "نزّل ملف نسختك دلوقتي واحفظه، وحدّثه كل فترة بعد ما تكتب حاجات جديدة.</div>":"")+
-    '<label class="f"><span>رقم التليفون</span><input type="tel" id="reg-phone" inputmode="tel" autocomplete="tel" '+
-      'placeholder="01xxxxxxxxx" value="'+esc(fld("owner:phone"))+'"></label>'+
-    '<label class="f"><span>الاسم (اختياري)</span><input type="text" id="reg-name" autocomplete="name" '+
-      'placeholder="اسمك الكريم" value="'+esc(fld("owner:name"))+'"></label>'+
-    '<p class="reg-err" id="reg-err" role="alert"></p>'+
-    '<div class="btnrow">'+
-      '<button class="btn" type="button" id="reg-submit">'+(ph?"تحديث رقم التليفون":"تسجيل برقم التليفون")+"</button>"+
-      (ph?'<button class="btn dark" type="button" id="reg-export">تنزيل ملف نسختي للاسترجاع</button>':"")+
-      '<button class="btn ghost" type="button" id="reg-import">عندي ملف نسخة — استرجاعها</button>'+
-    "</div></div>";
 }
 function themePickerHTML(){
   var cur=[themeVal("primary"),themeVal("accent"),themeVal("dark")];
@@ -814,7 +772,7 @@ function coverHTML(subtitle,actionHTML,subtitleClass){
 function installCtaHTML(){
   return '<div class="cover-action">'+
     '<button class="btn gate-cta" type="button" id="gate-install">ثبّت «خطوة كل يوم» على موبايلك</button>'+
-    '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وهتكمل من هناك على تاريخ النهاردة.</div>'+
+    '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وهتفتح على طول على صفحة «اليوم» بتاريخ النهاردة — من غير أي تسجيل.</div>'+
   '</div>';
 }
 function installStepsHTML(){
@@ -823,13 +781,13 @@ function installStepsHTML(){
         '<li>اضغط زر «ثبّت خطوة كل يوم» اللي فوق، ولو ظهرت لك رسالة تثبيت وافق عليها.</li>'+
         '<li>لو ما ظهرتش، اضغط زر القائمة ⋮ أعلى المتصفح.</li>'+
         '<li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت».</li>'+
-        '<li>افتح «خطوة كل يوم» من أيقونتها الجديدة على الشاشة الرئيسية.</li>'+
+        '<li>افتح «خطوة كل يوم» من أيقونتها الجديدة على الشاشة الرئيسية، وهتفتح مباشرة على صفحة «اليوم» من غير أي تسجيل.</li>'+
       '</ol></div>'+
       '<div class="gate-step"><h3>آيفون (سفاري)</h3><ol>'+
         '<li>اضغط زر المشاركة أسفل الشاشة.</li>'+
         '<li>اختر «إضافة إلى الشاشة الرئيسية».</li>'+
         '<li>اضغط «إضافة».</li>'+
-        '<li>افتح «خطوة كل يوم» من أيقونتها الجديدة على الشاشة الرئيسية.</li>'+
+        '<li>افتح «خطوة كل يوم» من أيقونتها الجديدة على الشاشة الرئيسية، وهتفتح مباشرة على صفحة «اليوم» من غير أي تسجيل.</li>'+
       '</ol></div>'+
     '</div>';
 }
@@ -843,32 +801,22 @@ function vGate(){
     '<p class="note" style="margin-top:16px">على الكمبيوتر: اضغط أيقونة التثبيت في شريط العنوان، وبعدين افتح «خطوة كل يوم» من أيقونتها.</p>'+
   '</section>'+themeCardHTML()+'</div>';
 }
-/* الرابط فُتح بوضع التطبيق من غير علامة الأيقونة: لا تسجيل هنا
-   أبدًا، ومفيش أي زر يودّي للتسجيل من الصفحة دي. التسجيل يظهر فقط
-   عند الفتح من أيقونة الشاشة الرئيسية بعد التثبيت (علامة from=home).
-   لكن الصفحة دي مش لازم تبقى طريق مقفول: اللي لسه ما ثبّتش، أو
-   حذف الأيقونة وبقيت نسخة قديمة متثبتة من غير أيقونة، لازم يلاقي
-   زر التثبيت وخطواته هنا عشان يعرف يثبّت أصلًا. عشان كده زر
-   التثبيت ظاهر تحت «خطوة واحدة وتبدأ يومك» زي صفحة الرابط بالظبط،
-   ومعاه خطوات التثبيت وحل حذف النسخة القديمة لو الأيقونة مش موجودة. */
+/* الرابط فُتح بوضع التطبيق من غير علامة الأيقونة: مفيش أجندة هنا،
+   وزر التثبيت ظاهر تحت «خطوة واحدة وتبدأ يومك» زي صفحة الرابط
+   بالظبط، ومعاه خطوات التثبيت وحل حذف النسخة القديمة لو الأيقونة
+   مش موجودة. الأجندة تفتح فقط من أيقونة الشاشة الرئيسية بعد
+   التثبيت (علامة from=home)، ومباشرة على صفحة «اليوم» من غير
+   أي تسجيل. */
 function vOpenFromIcon(){
   return '<div class="gate">'+
   coverHTML("خطوة واحدة وتبدأ يومك",installCtaHTML(),"cover-tagline")+
   '<section class="card" style="text-align:center">'+
     '<h2>ثبّت «خطوة كل يوم» على موبايلك</h2>'+
     '<p class="lede">لو لسه ما ثبّتهاش، اضغط زر <b>التثبيت</b> اللي فوق، ولو ما ظهرتش رسالة التثبيت اتبع الخطوات اللي تحت حسب موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس.</p>'+
-    '<p class="lede">ولو هي متثبتة عندك فعلًا، اقفل الصفحة دي وافتحها من <b>أيقونتها على الشاشة الرئيسية</b>: الرابط ده للتثبيت بس، و<b>صفحة التسجيل والأجندة بيظهروا بعد التثبيت</b> لما تفتح التطبيق من أيقونته.</p>'+
+    '<p class="lede">ولو هي متثبتة عندك فعلًا، اقفل الصفحة دي وافتحها من <b>أيقونتها على الشاشة الرئيسية</b>: الرابط ده للتثبيت بس، و<b>الأجندة هتفتح مباشرة على صفحة «اليوم» من غير أي تسجيل</b> لما تفتح التطبيق من أيقونته بعد التثبيت.</p>'+
     installStepsHTML()+
-    '<p class="note" style="margin-top:16px">لو مش لاقي أيقونة «خطوة كل يوم» على الشاشة الرئيسية وزر التثبيت ما عملش حاجة، يبقى فيه نسخة قديمة متثبتة من غير أيقونة: احذفها من <b>إعدادات الموبايل ← التطبيقات ← «خطوة كل يوم» ← إلغاء التثبيت</b>، وبعدين افتح الرابط تاني من كروم واضغط زر التثبيت، وبعدها الأيقونة الجديدة هتفتح على التسجيل والأجندة مباشرة.</p>'+
+    '<p class="note" style="margin-top:16px">لو مش لاقي أيقونة «خطوة كل يوم» على الشاشة الرئيسية وزر التثبيت ما عملش حاجة، يبقى فيه نسخة قديمة متثبتة من غير أيقونة: احذفها من <b>إعدادات الموبايل ← التطبيقات ← «خطوة كل يوم» ← إلغاء التثبيت</b>، وبعدين افتح الرابط تاني من كروم واضغط زر التثبيت، وبعدها الأيقونة الجديدة هتفتح على الأجندة مباشرة، على صفحة «اليوم» من غير أي تسجيل.</p>'+
   '</section></div>';
-}
-function vRegister(){
-  return '<div class="gate">'+
-  coverHTML("أهلًا بيك — خطوة واحدة وتبدأ يومك.")+
-  '<section class="card"><h2>سجّل برقم تليفونك الأول</h2>'+
-    '<p class="lede">عشان نسختك تبقى مربوطة برقمك وتقدر تسترجعها بملف النسخة لو حذفت التطبيق ونزّلته تاني.</p>'+
-    registerFormHTML()+
-  "</section>"+themeCardHTML()+"</div>";
 }
 function vDedication(){
   var owner=fld("owner:name");
@@ -903,12 +851,11 @@ function vDedication(){
     '<p class="lede">اكتب اسمك وشعارك، وهيظهر اسمك في صفحة الإهداء.</p>'+
     '<div class="grid2">'+
       textIn("owner:name","الاسم","اسمك الكريم")+
-      textIn("owner:phone","رقم التليفون المسجل","01xxxxxxxxx","tel")+
-    '</div><div class="grid2">'+
       textIn("owner:city","المدينة","مثال: طنطا")+
+    '</div><div class="grid2">'+
       textIn("owner:motto","شعارك","جملة تلهمك كل يوم")+
-    '</div>'+
       textIn("owner:biggoal","أهم هدف عندك دلوقتي","الهدف اللي شغال عليه الفترة دي")+
+    '</div>'+
     '</section>'+themeCardHTML();
 }
 
@@ -1293,9 +1240,9 @@ function vNotes(){
     areaIn("notes:people","ناس مهمين ومواعيدهم","أعياد ميلاد، مناسبات، أرقام…")+
   "</section>"+
   '<section class="card no-print"><h2>حفظ نسختك واسترجاعها</h2>'+
-    '<p class="lede">رقمك المسجل: <b dir="ltr">'+esc(registeredPhone()||"—")+'</b>. بياناتك وألوانك بتخصّك أنت وحدك ومتسجلة على جهازك. '+
-    'نزّل ملف نسختك واحفظه في مكان آمن، وحدّثه كل فترة: لو حذفت التطبيق ونزّلته تاني، افتحه واضغط «عندي ملف نسخة — استرجاعها» واختار الملف، فترجع نسختك كلها برقمك وألوانك وبياناتك. '+
-    'الرقم لوحده من غير الملف مش هيسترجع البيانات. وللطباعة أو PDF: افتح الصفحة اللي عايزها واطبعها من قائمة المتصفح (⋮ ← طباعة / حفظ كـ PDF).</p>'+
+    '<p class="lede"><b>بياناتك لا يتم إرسالها إلى أي جهة</b> — بياناتك وألوانك بتخصّك أنت وحدك وعلى جهازك أنت بس. '+
+    'نزّل ملف نسختك واحفظه في مكان آمن، وحدّثه كل فترة: لو حذفت التطبيق ونزّلته تاني، افتحه من أيقونته واضغط «استرجاع نسخة محفوظة» واختار الملف، فترجع نسختك كلها بألوانك وبياناتك على طول، من غير أي تسجيل. '+
+    'وللطباعة أو PDF: افتح الصفحة اللي عايزها واطبعها من قائمة المتصفح (⋮ ← طباعة / حفظ كـ PDF).</p>'+
     '<div class="btnrow">'+
       '<button class="btn" type="button" id="btn-export">تنزيل نسخة من بياناتي</button>'+
       '<button class="btn ghost" type="button" id="btn-import">استرجاع نسخة محفوظة</button>'+
@@ -1555,7 +1502,7 @@ var VIEWS={dedication:vDedication,year:vYear,month:vMonth,week:vWeek,day:vDay,
   "adhkar-wake":function(){return vAdhkarCat("wake")},
   habits:vHabits,expenses:vExpenses,goals:vGoals,ramadan:vRamadan,notes:vNotes};
 function renderNav(){
-  if(!INSTALLED||!registeredPhone()){document.getElementById("nav").innerHTML="";return}
+  if(!INSTALLED){document.getElementById("nav").innerHTML="";return}
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" class="navitem" data-goto="'+n[0]+'" '+
       ((view===n[0]||(n[0]==="adhkar"&&view.indexOf("adhkar")===0))?'aria-current="page"':"")+'>'+
@@ -1564,25 +1511,19 @@ function renderNav(){
   }).join("");
 }
 function render(){
-  document.body.classList.toggle("needs-register",INSTALLED&&!registeredPhone());
   if(!INSTALLED){
     document.getElementById("app").innerHTML=VIA_LINK_STANDALONE?vOpenFromIcon():vGate();
     renderNav();
     bindView();
     return;
   }
-  if(!registeredPhone()){
-    document.getElementById("app").innerHTML=vRegister();
-    renderNav();
-    bindView();
-    return;
-  }
+  /* بعد التثبيت والفتح من الأيقونة: الأجندة على طول، من غير أي تسجيل */
   document.getElementById("app").innerHTML=VIEWS[view]();
   renderNav();
   bindView();
 }
 function goto(v){
-  if(!INSTALLED||!registeredPhone())return;
+  if(!INSTALLED)return;
   view=v;render();window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1743,37 +1684,6 @@ function bindView(){
       toast(state.toggles[k]?("اتعلّم إنك قرأت "+name+" النهاردة ✓"):"اتشال التعليم");
     })});
 
-  var regBtn=document.getElementById("reg-submit");
-  if(regBtn)regBtn.addEventListener("click",function(){
-    var phoneEl=document.getElementById("reg-phone");
-    var nameEl=document.getElementById("reg-name");
-    var err=document.getElementById("reg-err");
-    var phone=normalizePhone(phoneEl?phoneEl.value:"");
-    if(!validPhone(phone)){
-      if(err){err.textContent="اكتب رقم تليفون صحيح، مثال: 01012345678";err.classList.add("show")}
-      if(phoneEl)phoneEl.focus();
-      return;
-    }
-    state.fields["owner:phone"]=phone;
-    if(nameEl&&nameEl.value.trim())state.fields["owner:name"]=nameEl.value.trim();
-    view="day";
-    render();
-    /* أول يوم بعد التثبيت والتسجيل: إشعار «ابدأ يومك» يظهر على طول */
-    var dailyShown=maybeShowDailyDhikr();
-    if(!dailyShown)
-      toast(INSTALLED?"اتسجلت برقمك ✓ أهلًا بيك في خطوة كل يوم":"اتسجلت برقمك ✓ نزّل ملف نسختك واحفظه");
-    var rb=document.getElementById("reg-export");
-    if(rb&&!dailyShown)rb.scrollIntoView({behavior:"smooth",block:"center"});
-  });
-  var regPhone=document.getElementById("reg-phone");
-  if(regPhone)regPhone.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){e.preventDefault();var b=document.getElementById("reg-submit");if(b)b.click()}
-  });
-  var regExp=document.getElementById("reg-export");
-  if(regExp)regExp.addEventListener("click",exportData);
-  var regImp=document.getElementById("reg-import");
-  if(regImp)regImp.addEventListener("click",function(){
-    document.getElementById("import-file").click()});
   function syncThemeUI(){
     app.querySelectorAll("[data-theme-key]").forEach(function(el){
       el.value=themeVal(el.getAttribute("data-theme-key"))});
@@ -1814,14 +1724,12 @@ function bindView(){
 
 /* ================= حفظ نسخة / استرجاع ================= */
 function exportData(){
-  var phone=registeredPhone();
   var payload={app:"khatwa-kol-youm",version:3,
-    registration:{phone:phone,name:fld("owner:name")||""},
     exportedAt:new Date().toISOString(),state:state};
   var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download=phone?("khatwa-kol-youm-"+phone.replace("+","")+".json"):"khatwa-kol-youm-backup.json";
+  a.download="khatwa-kol-youm-backup.json";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   toast("نزل ملف نسختك ✓ احفظه في مكان آمن عشان الاسترجاع");
@@ -1840,8 +1748,6 @@ document.getElementById("import-file").addEventListener("change",function(ev){
       if(!state.expenses)state.expenses={};
       if(!state.goals)state.goals=[];
       if(!state.achievements)state.achievements=[];
-      if(data.registration&&data.registration.phone&&!state.fields["owner:phone"])
-        state.fields["owner:phone"]=data.registration.phone;
       if(data.registration&&data.registration.name&&!state.fields["owner:name"])
         state.fields["owner:name"]=data.registration.name;
       if(!state.theme)state.theme={primary:DEFAULT_THEME.primary,accent:DEFAULT_THEME.accent,dark:DEFAULT_THEME.dark};
@@ -1849,9 +1755,7 @@ document.getElementById("import-file").addEventListener("change",function(ev){
       view="day";
       render();
       if(!maybeShowDailyDhikr())
-        toast(registeredPhone()?
-          "استرجعت نسختك بنجاح ✓ أهلًا بيك تاني":
-          "استرجعت بياناتك ✓ سجّل برقم تليفونك عشان تكمل");
+        toast("استرجعت نسختك بنجاح ✓ أهلًا بيك تاني");
     }catch(e){toast("الملف ده مش نسخة صحيحة من «خطوة كل يوم»")}
     ev.target.value="";
   };
@@ -1859,7 +1763,7 @@ document.getElementById("import-file").addEventListener("change",function(ev){
 });
 document.getElementById("btn-backup").addEventListener("click",exportData);
 document.getElementById("btn-colors").addEventListener("click",function(){
-  if(!INSTALLED||!registeredPhone())return;
+  if(!INSTALLED)return;
   view="dedication";render();
   var tc=document.getElementById("theme-card");
   if(tc)tc.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1922,7 +1826,7 @@ try{
         view="day";render();
         maybeShowDailyDhikr();
       }else{
-        /* اتفتح بوضع التطبيق من الرابط: رسالة الأيقونة، مش التسجيل */
+        /* اتفتح بوضع التطبيق من الرابط: صفحة التثبيت ورسالة الأيقونة */
         VIA_LINK_STANDALONE=true;
         document.body.classList.remove("installed");
         document.body.classList.add("gate-mode");
@@ -1957,7 +1861,7 @@ document.body.classList.add(INSTALLED?"installed":"gate-mode");
 applyTheme();
 renderNav();
 render();
-/* أول فتح في اليوم بعد التثبيت والتسجيل: إشعار «ابدأ يومك» بذكر عشوائي */
+/* أول فتح في اليوم بعد التثبيت: إشعار «ابدأ يومك» بذكر عشوائي */
 maybeShowDailyDhikr();
 </script>
 
