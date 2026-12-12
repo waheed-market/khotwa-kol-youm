@@ -97,6 +97,11 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 .cover-date b{color:var(--gold)}
 .cover p{color:color-mix(in srgb,var(--on-dark) 76%,transparent);margin:4px 0;line-height:1.9}
 .cover .byline{font-family:"Amiri",serif;font-size:clamp(19px,4.5vw,24px);font-weight:700;color:var(--gold);margin:2px 0 6px;line-height:1.6}
+.cover .cover-tagline{font-family:"Amiri",serif;font-size:clamp(25px,6vw,36px);font-weight:700;
+  color:var(--on-dark);line-height:1.6;margin:8px 0 0}
+.cover-action{max-width:540px;margin:16px auto 2px}
+.cover-action .gate-cta{box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.cover .gate-done{color:var(--ink)}
 .dedication{text-align:center;padding:30px 22px}
 .dedication .orn{color:var(--gold);font-size:22px;letter-spacing:8px}
 .dedication h2{font-family:"Amiri",serif;font-size:34px}
@@ -277,6 +282,22 @@ input[type=tel]{direction:ltr;text-align:end}
 .toast div{background:var(--black);color:var(--on-dark);border:1px solid var(--gold);border-radius:999px;
   padding:11px 22px;font-weight:700;box-shadow:var(--shadow);text-align:center}
 
+/* ---------- إشعار «ابدأ يومك» (أول فتح في اليوم بعد التثبيت) ---------- */
+.modal.daily{place-items:center;z-index:85}
+.daily-box{padding:0;overflow:hidden;text-align:center;border:1.5px solid var(--gold)}
+.daily-in{padding:26px 24px 24px}
+.daily-date{font-size:13.5px;color:var(--muted);font-weight:700;margin:0 0 10px}
+.daily-box h2{font-family:"Amiri",serif;font-size:clamp(27px,7vw,36px);line-height:1.6;margin:0 0 6px;color:var(--red)}
+.daily-dhikr{font-family:"Amiri",serif;font-size:clamp(24px,6.5vw,32px);line-height:2;
+  margin:10px 0 12px;padding:16px 14px;background:var(--gold-soft);
+  border:1.5px solid var(--gold);border-radius:16px}
+.daily-src{color:var(--muted);line-height:1.9;font-size:14.5px;margin:0}
+.daily-box .btnrow{justify-content:center;margin-top:18px}
+.daily-box .btn{min-height:52px;font-size:16px;padding:12px 26px}
+@keyframes daily-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal.daily.open .daily-box{animation:daily-in .35s ease-out}
+@media(prefers-reduced-motion:reduce){.modal.daily.open .daily-box{animation:none}}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- install gate (قبل التثبيت) ---------- */
@@ -335,6 +356,24 @@ body.installed .install-only{display:none!important}
     <h3>آيفون (سفاري)</h3>
     <ol><li>اضغط زر المشاركة أسفل الشاشة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة».</li></ol>
     <div class="btnrow"><button class="btn" id="install-close" type="button">تمام، فهمت</button></div>
+  </div>
+</div>
+
+<div class="modal daily" id="daily-modal" role="dialog" aria-modal="true" aria-labelledby="daily-title" aria-describedby="daily-dhikr">
+  <div class="modal-box daily-box">
+    <div class="cover-pattern" aria-hidden="true"></div>
+    <div class="daily-in">
+      <p class="daily-date" id="daily-date"></p>
+      <h2 id="daily-title">ابدأ يومك بذكر الله</h2>
+      <p class="daily-dhikr" id="daily-dhikr"></p>
+      <p><span class="pill" id="daily-repeat"></span></p>
+      <p class="daily-src" id="daily-src"></p>
+      <div class="btnrow">
+        <button class="btn" id="daily-close" type="button">تمام، بدأت يومي ✓</button>
+        <button class="btn ghost" id="daily-adhkar" type="button">افتح أذكار المسلم</button>
+      </div>
+    </div>
+    <div class="cover-pattern" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -435,7 +474,8 @@ var state={fields:{},toggles:{},theme:{primary:"#b3202c",accent:"#b8862b",dark:"
 var view="day";   /* تفتح على صفحة اليوم بتاريخ النهاردة */
 /* بوابة التثبيت: الأجندة كاملة تظهر فقط عند الفتح من النسخة المثبتة
    (standalone على أندرويد/الكمبيوتر، أو navigator.standalone على آيفون).
-   في المتصفح العادي تظهر شاشة التثبيت فقط، من غير أي تفاصيل أو إهداء. */
+   في المتصفح العادي تظهر شاشة التثبيت فقط، من غير تسجيل أو تفاصيل أو إهداء؛
+   والتسجيل يظهر بعد فتح النسخة المثبتة. */
 function isInstalled(){
   try{
     return !!((window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||
@@ -470,6 +510,85 @@ function toast(msg){
   document.getElementById("toast-text").textContent=msg;
   t.classList.add("show");
   clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove("show")},2600);
+}
+
+/* ================= إشعار «ابدأ يومك» =================
+   بعد التثبيت والتسجيل، أول مرة العميل يفتح «خطوة كل يوم» في اليوم
+   يظهر له إشعار جوه التطبيق: «ابدأ يومك…» وبعده ذكر عشوائي من الأذكار
+   النبوية الصحيحة، وبيتغير كل يوم (مش بيكرر ذكر اليوم اللي قبله).
+   بيظهر مرة واحدة بس في اليوم: تاريخ آخر ظهور بيتسجل على جهاز العميل
+   نفسه (مش بيتبعت لأي جهة)، فلو قفل وفتح تاني في نفس اليوم مش هيظهر. */
+var DAILY_DHIKR=[
+ ["ابدأ يومك بالصلاة على النبي ﷺ","اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ","قولها 10 مرات","من صلى عليَّ صلاة صلى الله عليه بها عشرًا (رواه مسلم)"],
+ ["ابدأ يومك بذكر الله","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","قولها 100 مرة","من قالها مائة مرة حُطت خطاياه وإن كانت مثل زبد البحر (رواه مسلم)"],
+ ["ابدأ يومك بذكر الله","لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","قولها 100 مرة","كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي (متفق عليه)"],
+ ["ابدأ يومك بالاستغفار","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","قولها 100 مرة","قال النبي ﷺ: «إني لأستغفر الله في اليوم مائة مرة» (رواه مسلم)"],
+ ["ابدأ يومك بذكر الله","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ","كررها على قد ما تقدر","كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن (متفق عليه)"],
+ ["ابدأ يومك بذكر الله","سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ","كررها على قد ما تقدر","أحب الكلام إلى الله أربع (رواه مسلم) — وهي الباقيات الصالحات"],
+ ["ابدأ يومك بذكر الله","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","كررها على قد ما تقدر","كنز من كنوز الجنة (متفق عليه)"],
+ ["ابدأ يومك بالتوكل على الله","حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","كررها على قد ما تقدر","قالها إبراهيم عليه السلام حين أُلقي في النار، وقالها محمد ﷺ (رواه البخاري)"],
+ ["ابدأ يومك بذكر الله","رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","قولها 3 مرات","كان حقًّا على الله أن يرضيه يوم القيامة (رواه أبو داود والترمذي)"],
+ ["ابدأ يومك بذكر الله","بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","قولها 3 مرات","لم تضره فجأة بلاء (رواه أبو داود والترمذي)"],
+ ["ابدأ يومك بالتوكل على الله","حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","قولها 7 مرات","كفاه الله ما أهمه من أمر الدنيا والآخرة (رواه أبو داود)"],
+ ["ابدأ يومك بالدعاء","يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","قولها مرة واحدة بقلب حاضر","رواه الحاكم وصححه الذهبي"],
+ ["ابدأ يومك بالدعاء","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا","قولها مرة واحدة بقلب حاضر","رواه ابن ماجه"],
+ ["ابدأ يومك بذكر الله","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ","قولها 3 مرات","رواه مسلم"],
+ ["ابدأ يومك بالدعاء","اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ","كررها على قد ما تقدر","كان أكثر دعاء النبي ﷺ (متفق عليه)"],
+ ["ابدأ يومك بالدعاء","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ","كررها على قد ما تقدر","كان أكثر دعاء النبي ﷺ (رواه الترمذي)"],
+ ["ابدأ يومك بالحمد","الْحَمْدُ لِلَّهِ","كررها على قد ما تقدر","«الحمد لله تملأ الميزان» (رواه مسلم)"],
+ ["ابدأ يومك بذكر الله","اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا","قولها مرة واحدة بقلب حاضر","قال النبي ﷺ عن قائلها: «عجبت لها، فُتحت لها أبواب السماء» (رواه مسلم)"],
+ ["ابدأ يومك بذكر الله","لَا إِلَٰهَ إِلَّا اللَّهُ","كررها على قد ما تقدر","«أفضل الذكر لا إله إلا الله» (رواه الترمذي وابن ماجه)"],
+ ["ابدأ يومك بالدعاء","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","قولها مرة واحدة بقلب حاضر","رواه أبو داود"],
+ ["ابدأ يومك بالاستغفار","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ","كررها على قد ما تقدر","غُفر له وإن كان قد فرَّ من الزحف (رواه أبو داود والترمذي)"],
+ ["ابدأ يومك بالتوكل على الله","بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","قولها وأنت خارج من بيتك","يُقال له: كُفيت ووُقيت، ويتنحى عنه الشيطان (رواه أبو داود والترمذي)"],
+ ["ابدأ يومك بالصلاة على النبي ﷺ","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ","قولها مرة واحدة بقلب حاضر","متفق عليه"],
+ ["ابدأ يومك بسيد الاستغفار","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","قولها مرة واحدة موقنًا بها","سيد الاستغفار — من قالها موقنًا بها حين يصبح فمات من يومه قبل أن يمسي فهو من أهل الجنة (رواه البخاري)"],
+ ["ابدأ يومك بالدعاء","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي","قولها مرة واحدة بقلب حاضر","رواه أبو داود وابن ماجه"],
+ ["ابدأ يومك بذكر الله","سُبْحَانَ اللَّهِ","قولها 100 مرة","من قال سبحان الله مائة مرة كُتبت له ألف حسنة أو حُطت عنه ألف خطيئة (رواه مسلم)"]
+];
+var DAILY_KEY="khatwa-kol-youm:daily-dhikr";
+var dailyShownInSession="";   /* بديل لو حفظ الجهاز مش متاح: مرة واحدة في الجلسة */
+function dailyStored(){
+  try{
+    var raw=window.localStorage.getItem(DAILY_KEY);
+    if(!raw)return null;
+    var p=raw.split("|");
+    return {date:p[0]||"",idx:parseInt(p[1],10)};
+  }catch(e){return null}
+}
+function dailyRemember(dateKey,idx){
+  dailyShownInSession=dateKey;
+  try{window.localStorage.setItem(DAILY_KEY,dateKey+"|"+idx)}catch(e){}
+}
+/* يرجع true لو الإشعار ظهر فعلًا */
+function maybeShowDailyDhikr(){
+  if(!INSTALLED||!registeredPhone())return false;
+  var t=todayParts(),todayKey=key(t.y,t.m,t.d);
+  if(dailyShownInSession===todayKey)return false;
+  var stored=dailyStored();
+  if(stored&&stored.date===todayKey){dailyShownInSession=todayKey;return false}
+  /* ذكر عشوائي، بس مش نفس ذكر اليوم اللي قبله */
+  var idx=Math.floor(Math.random()*DAILY_DHIKR.length);
+  if(stored&&DAILY_DHIKR.length>1){
+    while(idx===stored.idx)idx=Math.floor(Math.random()*DAILY_DHIKR.length);
+  }
+  /* نسجل إنه ظهر قبل ما نعرضه، عشان ما يظهرش تاني النهاردة مهما حصل */
+  dailyRemember(todayKey,idx);
+  var item=DAILY_DHIKR[idx];
+  var name=fld("owner:name");
+  document.getElementById("daily-date").textContent=
+    (name?"أهلًا بيك يا "+name+" — ":"")+dateText(t.y,t.m,t.d)+" — "+hijriText(t.y,t.m,t.d);
+  document.getElementById("daily-title").textContent=item[0];
+  document.getElementById("daily-dhikr").textContent=item[1];
+  document.getElementById("daily-repeat").textContent=item[2];
+  document.getElementById("daily-src").textContent=item[3];
+  document.getElementById("daily-modal").classList.add("open");
+  var closeBtn=document.getElementById("daily-close");
+  if(closeBtn)closeBtn.focus();
+  return true;
+}
+function closeDailyDhikr(){
+  document.getElementById("daily-modal").classList.remove("open");
 }
 
 /* ================= التسجيل برقم التليفون واختيار الألوان =================
@@ -631,25 +750,27 @@ var LEGEND='<div class="legend"><span><i style="background:var(--gold-soft);bord
 var HIJRI_NOTE='<p class="note">التواريخ الهجرية محسوبة بتقويم أم القرى وتُحسم نهائيًا برؤية الهلال، والإجازات الرسمية قد تتغير بقرار رسمي.</p>';
 
 /* ================= الصفحات ================= */
-function coverHTML(subtitle){
+function coverHTML(subtitle,actionHTML,subtitleClass){
   var t=todayParts();
   return '<section class="cover"><div class="cover-pattern"></div><div class="cover-in">'+
     '<div class="cover-badge">أجندة يومية</div>'+
     '<h1>خطوة كل يوم</h1>'+
     '<p class="byline">مقدمة من وحيد رضا</p>'+
     '<p class="cover-date">النهاردة: <b>'+dateText(t.y,t.m,t.d)+'</b> — '+hijriText(t.y,t.m,t.d)+'</p>'+
-    '<p>'+subtitle+'</p>'+
+    '<p'+(subtitleClass?' class="'+subtitleClass+'"':"")+'>'+subtitle+'</p>'+
+    (actionHTML||"")+
   '</div><div class="cover-pattern"></div></section>';
 }
 function vGate(){
   return '<div class="gate">'+
-  coverHTML("تفتح دايمًا على تاريخ النهاردة — صلاة وأذكار وتخطيط يومك، خطوة بخطوة.")+
+  coverHTML("خطوة واحدة وتبدأ يومك",
+    '<div class="cover-action">'+
+      '<button class="btn gate-cta" type="button" id="gate-install">ثبّت «خطوة كل يوم» على موبايلك</button>'+
+      '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وهتكمل من هناك على تاريخ النهاردة.</div>'+
+    '</div>',"cover-tagline")+
   '<section class="card" style="text-align:center">'+
-    '<h2>ثبّت «خطوة كل يوم» على موبايلك</h2>'+
-    '<p class="lede">عشان تفتح «خطوة كل يوم»، ثبّتها الأول على موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس، وبعدها افتحها من أيقونتها على الشاشة الرئيسية وهتلاقيها فاتحة على تاريخ النهاردة.</p>'+
-    '<button class="btn gate-cta" type="button" id="gate-install">ثبّت «خطوة كل يوم» على موبايلك</button>'+
-    '<div class="gate-done" id="gate-done">«خطوة كل يوم» اتثبتت على موبايلك ✓<br>اقفل الصفحة دي وافتحها من أيقونتها على الشاشة الرئيسية، وسجّل هناك بنفس رقم تليفونك أو استرجع ملف نسختك، وهتفتح معاك على تاريخ النهاردة.</div>'+
-    registerFormHTML()+
+    '<h2>طريقة التثبيت</h2>'+
+    '<p class="lede">اضغط زر التثبيت اللي فوق، ولو ما ظهرتش رسالة التثبيت اتبع الخطوات حسب موبايلك. التثبيت بياخد ثواني وبيتعمل مرة واحدة بس، وبعدها افتح «خطوة كل يوم» من أيقونتها على الشاشة الرئيسية.</p>'+
     '<div class="gate-steps" id="gate-steps">'+
       '<div class="gate-step"><h3>أندرويد (كروم)</h3><ol>'+
         '<li>اضغط زر «ثبّت خطوة كل يوم» اللي فوق، ولو ظهرت لك رسالة تثبيت وافق عليها.</li>'+
@@ -1563,9 +1684,12 @@ function bindView(){
     if(nameEl&&nameEl.value.trim())state.fields["owner:name"]=nameEl.value.trim();
     view="day";
     render();
-    toast(INSTALLED?"اتسجلت برقمك ✓ أهلًا بيك في خطوة كل يوم":"اتسجلت برقمك ✓ نزّل ملف نسختك واحفظه");
+    /* أول يوم بعد التثبيت والتسجيل: إشعار «ابدأ يومك» يظهر على طول */
+    var dailyShown=maybeShowDailyDhikr();
+    if(!dailyShown)
+      toast(INSTALLED?"اتسجلت برقمك ✓ أهلًا بيك في خطوة كل يوم":"اتسجلت برقمك ✓ نزّل ملف نسختك واحفظه");
     var rb=document.getElementById("reg-export");
-    if(rb)rb.scrollIntoView({behavior:"smooth",block:"center"});
+    if(rb&&!dailyShown)rb.scrollIntoView({behavior:"smooth",block:"center"});
   });
   var regPhone=document.getElementById("reg-phone");
   if(regPhone)regPhone.addEventListener("keydown",function(e){
@@ -1650,9 +1774,10 @@ document.getElementById("import-file").addEventListener("change",function(ev){
       applyTheme();
       view="day";
       render();
-      toast(registeredPhone()?
-        "استرجعت نسختك بنجاح ✓ أهلًا بيك تاني":
-        "استرجعت بياناتك ✓ سجّل برقم تليفونك عشان تكمل");
+      if(!maybeShowDailyDhikr())
+        toast(registeredPhone()?
+          "استرجعت نسختك بنجاح ✓ أهلًا بيك تاني":
+          "استرجعت بياناتك ✓ سجّل برقم تليفونك عشان تكمل");
     }catch(e){toast("الملف ده مش نسخة صحيحة من «خطوة كل يوم»")}
     ev.target.value="";
   };
@@ -1708,6 +1833,7 @@ try{
       document.body.classList.remove("gate-mode");
       document.body.classList.add("installed");
       view="day";render();
+      maybeShowDailyDhikr();
     }
   };
   if(mqStandalone.addEventListener)mqStandalone.addEventListener("change",onModeChange);
@@ -1718,10 +1844,27 @@ document.getElementById("nav").addEventListener("click",function(e){
   var b=e.target.closest("[data-goto]");
   if(b)goto(b.getAttribute("data-goto"));
 });
+/* إشعار «ابدأ يومك»: إغلاقه بالزر أو بالضغط بره أو بزر Escape */
+document.getElementById("daily-close").addEventListener("click",closeDailyDhikr);
+document.getElementById("daily-adhkar").addEventListener("click",function(){
+  closeDailyDhikr();goto("adhkar");
+});
+document.getElementById("daily-modal").addEventListener("click",function(e){
+  if(e.target===this)closeDailyDhikr()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeDailyDhikr()});
+/* لو التطبيق فضل مفتوح وعدّى نص الليل، أول ما العميل يرجع له في اليوم
+   الجديد يظهر له إشعار اليوم الجديد (مرة واحدة بس برضه) */
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)maybeShowDailyDhikr()});
+window.addEventListener("focus",maybeShowDailyDhikr);
+
 document.body.classList.add(INSTALLED?"installed":"gate-mode");
 applyTheme();
 renderNav();
 render();
+/* أول فتح في اليوم بعد التثبيت والتسجيل: إشعار «ابدأ يومك» بذكر عشوائي */
+maybeShowDailyDhikr();
 </script>
 
 </body>
