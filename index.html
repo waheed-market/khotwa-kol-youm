@@ -3262,6 +3262,44 @@ function libraryStats(){
   return {inProg:inProg,done:done,
     avg:state.library.length?Math.round(pctSum/state.library.length):0};
 }
+/* قائمة جاهزة مقترحة تظهر لكل اللي يفتح قسم الكتب والدورات،
+   والإضافة منها بضغطة واحدة. الأعداد تقريبية وبتختلف من طبعة لطبعة
+   ومن دورة لدورة، والمستخدم يقدر يعدّلها أو يمسحها بعد الإضافة. */
+var SUGGESTED_LIBRARY=[
+ {title:"رياض الصالحين",kind:"كتاب",total:600,unit:"صفحة",dailyGoal:10,
+  desc:"للإمام النووي: أحاديث في الأخلاق والزهد والعبادة، باب صغير كل يوم يقرّبك من ربنا."},
+ {title:"الأربعون النووية",kind:"كتاب",total:60,unit:"صفحة",dailyGoal:3,
+  desc:"اثنان وأربعون حديثًا من جوامع كلم النبي ﷺ، بداية خفيفة وعظيمة الفايدة."},
+ {title:"حصن المسلم",kind:"كتاب",total:130,unit:"صفحة",dailyGoal:5,
+  desc:"أذكار وأدعية اليوم والليلة من الكتاب والسنة، رفيقك في كل وقت."},
+ {title:"العادات الذرية",kind:"كتاب",total:300,unit:"صفحة",dailyGoal:10,
+  desc:"لجيمس كلير: إزاي تبني عادات صغيرة ناجحة وتكسر العادات الوحشة خطوة خطوة."},
+ {title:"كيف تكسب الأصدقاء وتؤثر في الناس",kind:"كتاب",total:270,unit:"صفحة",dailyGoal:10,
+  desc:"لديل كارنيجي: فن التعامل مع الناس وكسب قلوبهم من غير ما تخسر نفسك."},
+ {title:"أساسيات التجويد",kind:"دورة",total:20,unit:"درس",dailyGoal:1,
+  desc:"مخارج الحروف وأحكام النون الساكنة والمدود، عشان تقرأ القرآن صح."},
+ {title:"السيرة النبوية",kind:"دورة",total:30,unit:"درس",dailyGoal:1,
+  desc:"حياة النبي ﷺ من المولد إلى الوفاة، درس ورا درس تعيش معاه السيرة."},
+ {title:"إدارة الوقت",kind:"دورة",total:12,unit:"درس",dailyGoal:1,
+  desc:"رتّب يومك وأولوياتك، واعرف وقتك بيروح فين وإزاي تستغله صح."},
+ {title:"أساسيات الكمبيوتر والموبايل",kind:"دورة",total:15,unit:"درس",dailyGoal:1,
+  desc:"التعامل مع الموبايل والكمبيوتر والإنترنت بثقة وأمان، من الصفر."}
+];
+function libTitleKey(t){
+  return String(t||"").trim().replace(/\s+/g," ")
+    .replace(/[ً-ٰٟ]/g,"").replace(/[«»"']/g,"");
+}
+function suggestedAdded(title){
+  ensureGrowth();
+  var k=libTitleKey(title);
+  return state.library.some(function(b){return libTitleKey(b.title)===k});
+}
+function unitForm(unit,n){
+  if(n===1)return unit;
+  var plural={"صفحة":"صفحات","درس":"دروس","محاضرة":"محاضرات",
+    "فصل":"فصول","جزء":"أجزاء","دقيقة":"دقائق"};
+  return plural[unit]||unit;
+}
 function vLibrary(){
   ensureGrowth();
   var st=libraryStats();
@@ -3269,6 +3307,18 @@ function vLibrary(){
     var total=parseFloat(b.total)||0,cur=Math.min(parseFloat(b.current)||0,total||1e9);
     var pct=total>0?Math.min(100,Math.round(cur/total*100)):0;
     var finished=total>0&&cur>=total;
+    var daily=parseFloat(b.dailyGoal)||0;
+    var estimate="";
+    if(finished){
+      estimate='<p class="note" style="margin:10px 0 0">خلّصته ✓ ما شاء الله، '+
+        "راجع ملاحظاتك وابدأ اللي بعده.</p>";
+    }else if(daily>0&&total>0){
+      var days=Math.ceil((total-cur)/daily);
+      var fin=addDays(todayParts().y,todayParts().m,todayParts().d,days-1);
+      estimate='<p class="note" style="margin:10px 0 0">بمعدل '+daily+" "+
+        esc(unitForm(b.unit||"صفحة",daily))+" في اليوم، تخلص بعد حوالي "+
+        days+" يوم — حوالين "+dateText(fin.y,fin.m,fin.d)+".</p>";
+    }
     return '<div class="feat-card'+(finished?" done":"")+'">'+
       '<div class="grow-row"><input type="text" data-lib="'+i+':title" value="'+
         esc(b.title)+'" aria-label="اسم الكتاب أو الدورة">'+
@@ -3281,14 +3331,21 @@ function vLibrary(){
         pct+' بالمائة"><i id="lib-bar-'+i+'" style="width:'+pct+'%"></i></div>'+
       '<span class="lib-pct" id="lib-pct-'+i+'">'+pct+"٪</span></div>"+
       '<div class="grow-row">'+
-        '<label class="f" style="margin:0;flex:1 1 110px"><span>وصلت لـ</span>'+
+        '<label class="f" style="margin:0;flex:1 1 100px"><span>وصلت لـ</span>'+
         '<input type="number" inputmode="numeric" min="0" data-lib="'+i+
           ':current" value="'+esc(b.current)+'" aria-label="وصلت لحد فين"></label>'+
-        '<label class="f" style="margin:0;flex:1 1 110px"><span>من إجمالي</span>'+
+        '<label class="f" style="margin:0;flex:1 1 100px"><span>من إجمالي</span>'+
         '<input type="number" inputmode="numeric" min="0" data-lib="'+i+
           ':total" value="'+esc(b.total)+'" aria-label="الإجمالي"></label>'+
+        '<label class="f" style="margin:0;flex:1 1 100px"><span>هدفك اليومي</span>'+
+        '<input type="number" inputmode="numeric" min="0" data-lib="'+i+
+          ':dailyGoal" value="'+esc(b.dailyGoal||"")+
+          '" placeholder="مثال: ١٠" aria-label="هدفك اليومي"></label>'+
         '<span class="pill">'+esc(b.unit||"صفحة")+"</span></div>"+
+      estimate+
       '<div class="btnrow">'+
+        (daily>0&&!finished?'<button class="btn small" type="button" data-lib-step="'+
+          i+":"+daily+'">خلّصت هدف النهاردة +'+daily+"</button>":"")+
         '<button class="btn small" type="button" data-lib-step="'+i+':1">+١</button>'+
         '<button class="btn small" type="button" data-lib-step="'+i+':5">+٥</button>'+
         '<button class="btn small" type="button" data-lib-step="'+i+':10">+١٠</button>'+
@@ -3301,26 +3358,64 @@ function vLibrary(){
         '" placeholder="وصلت لفين؟ وإيه أهم حاجة اتعلمتها؟"></label>'+
       "</div>";
   }).join("");
+  function suggestCards(kind){
+    return SUGGESTED_LIBRARY.map(function(sg,i){
+      if(sg.kind!==kind)return "";
+      var added=suggestedAdded(sg.title);
+      var days=Math.ceil(sg.total/sg.dailyGoal);
+      return '<div class="feat-card'+(added?" done":"")+'">'+
+        "<h3>"+esc(sg.title)+"</h3>"+
+        '<p class="sub">'+esc(sg.desc)+"</p>"+
+        '<div class="feat-meta">'+
+          '<span class="pill">'+esc(sg.kind)+"</span>"+
+          '<span class="pill">≈ '+sg.total+" "+esc(sg.unit)+"</span>"+
+          '<span class="pill">هدف يومي مقترح: '+sg.dailyGoal+" "+
+            esc(unitForm(sg.unit,sg.dailyGoal))+"</span>"+
+          '<span class="pill">تخلص في حوالي '+days+" يوم</span>"+
+        "</div>"+
+        (added?
+          '<button class="btn ghost small" type="button" disabled '+
+            'aria-disabled="true">موجودة في متابعتك ✓</button>':
+          '<button class="btn small" type="button" data-suggest-add="'+i+
+            '">ضيفها لمتابعتي +</button>')+
+        "</div>";
+    }).join("");
+  }
   return '<section class="card"><h2>الكتب والدورات</h2>'+
-    '<p class="lede">تابع قراءتك ودوراتك: سجّل الكتاب أو الدورة وعدد صفحاته أو دروسه، '+
-    "وكل ما تتقدم زوّد الرقم وشوف نسبة إنجازك بتكبر.</p>"+
+    '<p class="lede">تابع قراءتك ودوراتك: اختر من القائمة الجاهزة المقترحة تحت '+
+    "وضيفها بضغطة واحدة، أو ضيف كتابك بنفسك. كل ما تتقدم زوّد الرقم "+
+    "وشوف نسبة إنجازك بتكبر لحد ما تخلص.</p>"+
     '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">'+
       '<div class="stat"><b>'+st.inProg+'</b><span>شغال فيهم</span></div>'+
       '<div class="stat"><b>'+st.done+'</b><span>خلّصتهم</span></div>'+
       '<div class="stat"><b>'+st.avg+'٪</b><span>متوسط الإنجاز</span></div>'+
     "</div></section>"+
-  '<section class="card"><h2>ضيف كتاب أو دورة</h2>'+
+  (state.library.length?
+    '<section class="card"><h2>متابعتي</h2>'+
+    '<p class="lede">اللي شغال فيه دلوقتي — عدّل أي رقم أو امسح اللي مش عايزه، '+
+    "وكل حاجة بتتحفظ على جهازك.</p>"+
+    '<div class="feat-grid">'+cards+"</div></section>":"")+
+  '<section class="card"><h2>قائمة جاهزة مقترحة</h2>'+
+    '<p class="lede">'+(state.library.length?
+      "عايز تبدأ حاجة جديدة؟ اختر من المقترحات دي وضيفها بضغطة واحدة وابدأ تابعها على طول.":
+      "لسه ما بدأتش؟ اختر كتاب أو دورة من المقترحات دي وضيفها بضغطة واحدة وابدأ النهاردة.")+
+    " الأعداد تقريبية وبتختلف من طبعة لطبعة ومن دورة لدورة، "+
+    "وبعد ما تضيف تقدر تعدّل الإجمالي والهدف اليومي على نسختك أو تمسحها خالص.</p>"+
+    "<h3>كتب مقترحة</h3>"+
+    '<div class="feat-grid" style="margin-bottom:18px">'+suggestCards("كتاب")+"</div>"+
+    "<h3>دورات مقترحة</h3>"+
+    '<div class="feat-grid">'+suggestCards("دورة")+"</div></section>"+
+  '<section class="card"><h2>ضيف كتاب أو دورة من عندك</h2>'+
     '<div class="grow-row">'+
       '<input type="text" id="lib-new-title" placeholder="اسم الكتاب أو الدورة…" aria-label="اسم الكتاب أو الدورة الجديد">'+
       '<select id="lib-new-kind" aria-label="النوع"><option>كتاب</option><option>دورة</option></select>'+
       '<input type="number" inputmode="numeric" id="lib-new-total" min="1" placeholder="الإجمالي" aria-label="إجمالي الصفحات أو الدروس" style="max-width:120px">'+
       '<select id="lib-new-unit" aria-label="الوحدة"><option>صفحة</option><option>درس</option>'+
       '<option>محاضرة</option><option>فصل</option><option>جزء</option><option>دقيقة</option></select>'+
+      '<input type="number" inputmode="numeric" id="lib-new-daily" min="0" placeholder="هدف يومي" aria-label="هدفك اليومي المقترح" style="max-width:120px">'+
       '<button class="btn" type="button" id="lib-add">إضافة</button>'+
-    "</div></section>"+
-  (state.library.length?
-    '<section class="card"><div class="feat-grid">'+cards+"</div></section>":
-    '<section class="card"><p class="lede">لسه ما ضفتش كتب أو دورات — ضيف أول واحد من فوق وابدأ النهاردة ولو بـ١٠ صفحات.</p></section>');
+    '</div><p class="note">الهدف اليومي اختياري: عدد الصفحات أو الدروس اللي ناوي '+
+    "تخلصه كل يوم، وبيه نحسب لك هتخلص إمتى تقريبًا.</p></section>";
 }
 
 /* ---------- مفكرتي: يوميات بتاريخ كل يوم ---------- */
@@ -3892,16 +3987,30 @@ function bindGrowth(app){
     state.library.push({title:title,
       kind:document.getElementById("lib-new-kind").value,
       total:total,current:0,
-      unit:document.getElementById("lib-new-unit").value,note:""});
+      unit:document.getElementById("lib-new-unit").value,
+      dailyGoal:parseInt(document.getElementById("lib-new-daily").value,10)||0,
+      note:""});
     saveState();renderKeepScroll();toast("اتضاف «"+title+"» ✓");
+  });
+  /* إضافة من القائمة الجاهزة المقترحة بضغطة واحدة */
+  onAll("[data-suggest-add]",function(el){
+    var sg=SUGGESTED_LIBRARY[+el.getAttribute("data-suggest-add")];
+    if(!sg)return;
+    ensureGrowth();
+    if(suggestedAdded(sg.title)){toast("«"+sg.title+"» موجودة في متابعتك أصلًا ✓");return}
+    state.library.push({title:sg.title,kind:sg.kind,total:sg.total,
+      current:0,unit:sg.unit,dailyGoal:sg.dailyGoal,note:""});
+    saveState();renderKeepScroll();
+    toast("اتضافت «"+sg.title+"» لمتابعتك ✓ ابدأ بهدف النهاردة: "+
+      sg.dailyGoal+" "+unitForm(sg.unit,sg.dailyGoal));
   });
   app.querySelectorAll("[data-lib]").forEach(function(el){
     el.addEventListener("input",function(){
       var p=el.getAttribute("data-lib").split(":"),i=+p[0];
       ensureGrowth();
       if(!state.library[i])return;
-      state.library[i][p[1]]=(p[1]==="current"||p[1]==="total")?
-        (parseFloat(el.value)||0):el.value;
+      state.library[i][p[1]]=(p[1]==="current"||p[1]==="total"||
+        p[1]==="dailyGoal")?(parseFloat(el.value)||0):el.value;
       var b=state.library[i],total=parseFloat(b.total)||0,
           cur=parseFloat(b.current)||0;
       var pct=total>0?Math.min(100,Math.round(cur/total*100)):0;
