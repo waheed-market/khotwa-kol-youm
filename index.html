@@ -4562,14 +4562,17 @@ function loadSurah(s){
     var cached=localStorage.getItem("khotwa-quran-"+s);
     if(cached){done(JSON.parse(cached));return;}
   }catch(e){}
-  fetch("https://api.alquran.cloud/v1/surah/"+s+"/quran-uthmani")
+  var ctl=(window.AbortController)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},10000):null;
+  fetch("https://api.alquran.cloud/v1/surah/"+s+"/quran-uthmani",ctl?{signal:ctl.signal}:undefined)
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(j){
       var verses=j.data.ayahs.map(function(a){return a.text;});
       try{localStorage.setItem("khotwa-quran-"+s,JSON.stringify(verses));}catch(e){}
       done(verses);
     })
-    .catch(fail);
+    .catch(fail)
+    .then(function(){if(timer)clearTimeout(timer)});
 }
 function openSurah(s,a){
   stopAyahAudio();
