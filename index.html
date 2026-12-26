@@ -440,6 +440,81 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 .mushaf-src{font-size:13px;color:var(--muted);line-height:1.9;text-align:center;margin-top:14px}
 .mushaf-loading{text-align:center;padding:44px 20px;font-family:"Amiri",serif;font-size:24px;line-height:2}
 
+
+/* ---------- محاسبة النفس وتطويرك: قضاء وتحديات وكتب ومفكرتي ووقت وتقرير ---------- */
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.hub-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.hub-grid{grid-template-columns:1fr}}
+.hub-card{text-align:start;border:1.5px solid var(--line);border-top:4px solid var(--gold);
+  border-radius:16px;background:var(--field);padding:15px 16px;min-height:104px;width:100%}
+.hub-card b{display:block;font-size:17.5px;color:var(--red);margin-bottom:4px;line-height:1.5}
+.hub-card span{display:block;font-size:13.5px;color:var(--muted);line-height:1.8}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{border:1.5px solid var(--line);border-radius:16px;background:var(--field);padding:16px}
+.feat-card.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--field))}
+.feat-card h3{margin:0 0 4px;color:var(--red)}
+.feat-card .sub{color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 10px}
+.feat-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.qada-row{border:1.5px solid var(--line);border-radius:16px;background:var(--field);
+  padding:14px 16px;margin-bottom:10px}
+.qada-row .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qada-row .qname{font-weight:900;font-size:18px;flex:1;min-width:90px}
+.qada-row .bar{margin-bottom:10px}
+.qada-btns{display:flex;gap:8px;flex-wrap:wrap}
+.qada-btns .btn{flex:1;min-width:118px}
+.grow-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grow-row>*{min-width:0}
+.grow-row input[type=text]{flex:2 1 150px}
+.grow-row input[type=number]{flex:1 1 96px}
+.grow-row select{flex:1 1 120px;width:auto}
+.lib-prog{display:flex;align-items:center;gap:12px;margin:10px 0}
+.lib-prog .bar{flex:1}
+.lib-pct{font-weight:900;color:var(--red);font-size:19px;min-width:58px;text-align:end;
+  font-variant-numeric:tabular-nums}
+.entry-list{display:flex;flex-direction:column;gap:9px}
+.entry-item{text-align:start;width:100%;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--field);padding:12px 15px;line-height:1.8}
+.entry-item b{color:var(--red)}
+.entry-item .snippet{display:block;color:var(--muted);font-size:14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt-box{font-family:"Amiri",serif;font-size:clamp(20px,5vw,25px);line-height:1.95;
+  text-align:center;padding:14px;background:var(--gold-soft);
+  border:1.5px solid var(--gold);border-radius:16px;margin:0 0 14px}
+.journal-area{min-height:190px;font-size:17px}
+.time-cat-grid{display:flex;flex-wrap:wrap;gap:8px}
+.dur-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.dur-row .btn{flex:1;min-width:104px}
+.timer-box{text-align:center;border:1.5px dashed var(--gold);border-radius:16px;
+  padding:16px;background:var(--gold-soft)}
+.timer-box .elapsed{font-size:40px;font-weight:900;color:var(--red);line-height:1.3;
+  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.report-score{text-align:center;padding:8px 0 2px}
+.report-score b{display:block;font-size:58px;color:var(--red);line-height:1.2;
+  font-variant-numeric:tabular-nums}
+.report-score span{font-weight:800;color:var(--muted)}
+
+/* ---------- سماع الآية والكلمة والتسميع الذاتي في المصحف ---------- */
+.mushaf-audio{border:1.5px solid var(--gold);background:var(--gold-soft);
+  border-radius:16px;padding:14px 16px;margin:12px 0 4px;text-align:start}
+.mushaf-audio h3{margin:0 0 8px;font-size:17px;color:var(--red)}
+.audio-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.audio-row select{width:auto;flex:1 1 150px;min-width:0}
+.audio-row .btn{flex:1 1 auto}
+.audio-status{font-size:14px;color:var(--muted);line-height:1.9;margin:10px 0 0}
+.mushaf-text .ayah.playing{background:color-mix(in srgb,var(--ok) 18%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent)}
+.mushaf-text .word{cursor:pointer;border-radius:6px;padding:0 1px}
+.mushaf-text .word:hover,.mushaf-text .word.word-playing{
+  background:color-mix(in srgb,var(--ok) 26%,transparent)}
+.mushaf-text .ayah.hidden-ayah .ayah-text{filter:blur(10px);opacity:.32;
+  user-select:none;-webkit-user-select:none}
+.tasmee-range{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.tasmee-range label{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.tasmee-range input[type=number]{width:92px}
+.rec-player{width:100%;margin-top:12px;display:none}
+.rec-player.show{display:block}
+
 /* ---------- modal / toast ---------- */
 .modal{position:fixed;inset:0;z-index:80;background:rgba(10,6,4,.62);display:none;place-items:end center;padding:14px}
 .modal.open{display:grid}
@@ -657,6 +732,9 @@ var state={fields:{},toggles:{},theme:{primary:"#b3202c",accent:"#b8862b",dark:"
   habits:["صلاة الفجر في وقتها","قراءة قرآن","رياضة أو مشي","قراءة أو تعلّم","تقليل السوشيال ميديا","النوم بدري"],
   expenses:{},goals:[{title:"",progress:0},{title:"",progress:0},{title:"",progress:0}],
   achievements:[""],
+  qada:{total:{},done:{},log:{},dailyTarget:5},
+  challenges:{},customChallenges:[],library:[],journal:{},timelog:{},
+  timer:null,
   mushaf:{s:0,a:1,fs:0,fa:1,font:27,khatmas:0},
   settings:{notifyPrayer:false,notifyAdhkar:false,
     remindTasks:false,remindTasksTime:"09:00",
@@ -737,8 +815,15 @@ function loadState(){
     if(Array.isArray(data.achievements))state.achievements=data.achievements;
     if(data.mushaf&&typeof data.mushaf==="object")state.mushaf=data.mushaf;
     if(data.settings&&typeof data.settings==="object")state.settings=data.settings;
+    if(data.qada&&typeof data.qada==="object")state.qada=data.qada;
+    if(data.challenges&&typeof data.challenges==="object")state.challenges=data.challenges;
+    if(Array.isArray(data.customChallenges))state.customChallenges=data.customChallenges;
+    if(Array.isArray(data.library))state.library=data.library;
+    if(data.journal&&typeof data.journal==="object")state.journal=data.journal;
+    if(data.timelog&&typeof data.timelog==="object")state.timelog=data.timelog;
+    if(data.timer&&typeof data.timer==="object")state.timer=data.timer;
   }catch(e){}
-  ensureSettings();
+  ensureSettings();ensureGrowth();
 }
 /* الخط الأكبر والوضع الليلي باختيار العميل */
 function applyAppearance(){
@@ -1133,6 +1218,8 @@ function goToday(){
   sel={y:t.y,m:t.m,d:t.d};
   monthSel=t.m;monthYear=t.y;habitMonth=t.m;habitYear=t.y;
   expMonth=t.m;expYear=t.y;yearSel=t.y;ramStart=null;
+  journalSel={y:t.y,m:t.m,d:t.d};timeSel={y:t.y,m:t.m,d:t.d};
+  reportOffset=0;
   goto("day");
 }
 function vWeek(){
@@ -1236,7 +1323,7 @@ function vDay(){
         tog("day:"+k+":task"+n+":done")+'" aria-label="إنجاز المهمة '+n+'">✓</button>'+
         '<input type="text" data-field="day:'+k+':task'+n+'" value="'+esc(fld("day:"+k+":task"+n))+
         '" placeholder="المهمة '+n+'" aria-label="المهمة '+n+'"></div>';
-    }).join("")+"</div></section>"+dayExtrasHTML()+installCardHTML()+
+    }).join("")+"</div></section>"+growthHubHTML()+dayExtrasHTML()+installCardHTML()+
   '<section class="card"><h2>جدول اليوم</h2><div class="rows">'+hours+"</div></section>"+
   '<section class="card"><h2>مواعيد الصلاة</h2>'+prayerHeadHTML()+
     '<div class="prayer-rows">'+prayers+"</div>"+
@@ -1304,7 +1391,8 @@ function vExpenses(){
       '<input type="number" inputmode="decimal" data-exp="'+i+':amount" value="'+esc(e.amount)+'" placeholder="المبلغ" aria-label="المبلغ" style="flex:1;min-width:100px">'+
       '<select data-exp="'+i+':cat" aria-label="النوع" style="flex:1;min-width:140px;width:auto">'+
         EXP_CATS.map(function(c){return '<option'+(c===e.cat?" selected":"")+">"+c+"</option>"}).join("")+
-      '</select><button class="del" type="button" data-delexp="'+i+'" aria-label="حذف البند">✕</button></div>';
+      '</select><input type="date" data-exp="'+i+':date" value="'+esc(e.date||"")+'" aria-label="تاريخ البند" style="flex:1;min-width:140px;width:auto">'+
+      '<button class="del" type="button" data-delexp="'+i+'" aria-label="حذف البند">✕</button></div>';
   }).join("");
   return '<section class="card"><div class="cal-head">'+
     '<button class="navbtn" type="button" data-expstep="-1" aria-label="الشهر السابق">›</button>'+
@@ -1367,7 +1455,13 @@ function vGoals(){
       '" placeholder="إنجاز حققته…" aria-label="إنجاز">'+
       '<button class="del" type="button" data-delach="'+i+'" aria-label="حذف الإنجاز">✕</button></div>';
   }).join("");
-  return '<section class="card"><h2>أهدافك</h2>'+
+  return '<section class="card no-print"><h2>تحديات وكتب ودورات</h2>'+
+    '<p class="lede">حوّل أهدافك لتحديات يومية، وتابع كتبك ودوراتك بنسبة إنجاز.</p>'+
+    '<div class="btnrow" style="margin:0">'+
+    '<button class="btn" type="button" data-goto="challenges">التحديات</button>'+
+    '<button class="btn ghost" type="button" data-goto="library">الكتب والدورات</button>'+
+    '<button class="btn ghost" type="button" data-goto="report">محاسبة النفس الأسبوعية</button></div></section>'+
+  '<section class="card"><h2>أهدافك</h2>'+
     '<p class="lede">حدّد أهدافك وحرك نسبة الإنجاز كل ما تتقدم خطوة.</p>'+goals+
     '<div class="btnrow"><button class="btn" type="button" id="add-goal">+ إضافة هدف</button></div></section>'+
   '<section class="card"><h2>عجلة توازن الحياة</h2>'+
@@ -1568,7 +1662,10 @@ function vRamadan(){
 }
 
 function vNotes(){
-  return '<section class="card"><h2>ملاحظات حرة</h2>'+
+  return '<section class="card no-print"><h2>مفكرتي</h2>'+
+    '<p class="lede">يومياتك وأفكارك وخواطرك بتاريخ كل يوم، منفصلة عن الملاحظات الحرة اللي تحت.</p>'+
+    '<div class="btnrow" style="margin:0"><button class="btn" type="button" data-goto="journal">افتح مفكرتي</button></div></section>'+
+  '<section class="card"><h2>ملاحظات حرة</h2>'+
     areaIn("notes:free","اكتب براحتك","أفكار، خواطر، خطط، أي حاجة…")+
     areaIn("notes:ideas","أفكار ومشاريع","")+
     areaIn("notes:people","ناس مهمين ومواعيدهم","أعياد ميلاد، مناسبات، أرقام…")+
@@ -2189,6 +2286,20 @@ function searchIndex(){
     if(g.title)out.push({text:g.title,where:"الأهداف",go:{view:"goals"}})});
   state.achievements.forEach(function(a){
     if(a)out.push({text:a,where:"سجل الإنجازات",go:{view:"goals"}})});
+  ensureGrowth();
+  Object.keys(state.journal).forEach(function(dk){
+    if(!journalHas(dk))return;
+    var dp=parseKey(dk),en=state.journal[dk];
+    out.push({text:String(en.title||"")+" "+String(en.text||""),
+      where:"مفكرتي — "+dateText(dp.y,dp.m,dp.d),
+      go:{view:"journal",date:dk}});
+  });
+  state.library.forEach(function(b){
+    if(b.title)out.push({text:b.title+" — "+(b.kind||"كتاب"),
+      where:"الكتب والدورات",go:{view:"library"}})});
+  state.customChallenges.forEach(function(c){
+    if(c.title)out.push({text:c.title,where:"التحديات",
+      go:{view:"challenges"}})});
   return out;
 }
 var lastSearchResults=[];
@@ -2222,6 +2333,7 @@ function goSearchHit(i){
   if(g.view==="month"){monthYear=g.y;monthSel=g.m}
   if(g.view==="expenses"){expYear=g.y;expMonth=g.m}
   if(g.view==="mushaf"&&g.surah){openSurah(g.surah,1);return}
+  if(g.view==="journal"&&g.date)journalSel=parseKey(g.date);
   goto(g.view);
 }
 
@@ -2778,6 +2890,12 @@ function vMore(){
   return '<section class="card no-print"><h2>المزيد في «خطوة كل يوم»</h2>'+
     '<div class="quick-chips">'+
       '<button type="button" class="tog" data-goto="mushaf">المصحف الكريم</button>'+
+      '<button type="button" class="tog" data-goto="qada">قضاء الصلوات الفائتة</button>'+
+      '<button type="button" class="tog" data-goto="challenges">التحديات</button>'+
+      '<button type="button" class="tog" data-goto="library">الكتب والدورات</button>'+
+      '<button type="button" class="tog" data-goto="journal">مفكرتي</button>'+
+      '<button type="button" class="tog" data-goto="timelog">مراقبة الوقت</button>'+
+      '<button type="button" class="tog" data-goto="report">محاسبة النفس الأسبوعية</button>'+
       [["more-search","بحث شامل"],["more-streaks","سلاسل الإنجاز"],
        ["more-count","العدّاد التنازلي"],["more-stats","إحصائيات"],
        ["more-notify","التنبيهات"],["more-look","الخط والوضع الليلي"],
@@ -2796,7 +2914,9 @@ function vMore(){
     countdownHTML()+"</section>"+
   '<section class="card" id="more-stats"><h2>إحصائياتك الأسبوعية والشهرية</h2>'+
     '<p class="lede">تقدم عاداتك وصلاتك وأذكارك ومصروفاتك في رسم بسيط.</p>'+
-    statsHTML()+"</section>"+
+    statsHTML()+
+    '<div class="btnrow"><button class="btn" type="button" data-goto="report">'+
+    "تقرير محاسبة النفس الأسبوعي الكامل</button></div></section>"+
   '<section class="card no-print" id="more-notify"><h2>تنبيهات الصلاة والأذكار والتذكيرات</h2>'+
     '<p class="lede">'+permText+"</p>"+
     '<div class="btnrow" style="margin:0 0 8px">'+
@@ -2827,6 +2947,1501 @@ function vMore(){
       '<button class="btn" type="button" data-backup-now="1">تنزيل نسخة من بياناتي</button>'+
       '<button class="btn ghost" type="button" id="more-import">استرجاع نسخة محفوظة</button>'+
     '</div></section><div id="more-install">'+installCardHTML()+"</div>";
+}
+
+/* ================= محاسبة النفس وتطويرك =================
+   قضاء الصلوات الفائتة، تحديات جاهزة، متابعة كتب ودورات، «مفكرتي»،
+   مراقبة الوقت بالتسجيل اليدوي، وتقرير محاسبة أسبوعي — كلها مبنية
+   على بيانات التطبيق الموجودة (الصلاة والأذكار والعادات والمصروفات)
+   وبتتحفظ على جهاز المستخدم بس، من غير تسجيل. */
+function todayKey(){var t=todayParts();return key(t.y,t.m,t.d)}
+function parseKey(k){var p=String(k).split("-");
+  return {y:+p[0],m:(+p[1])-1,d:+p[2]}}
+function keyOfParts(p){return key(p.y,p.m,p.d)}
+function fmtMins(min){
+  min=Math.round(min||0);
+  if(min<60)return min+" دقيقة";
+  var h=Math.floor(min/60),r=min%60;
+  var ht=h===1?"ساعة":h===2?"ساعتين":h+" ساعة";
+  return r?ht+" و"+r+" دقيقة":ht;
+}
+function ensureGrowth(){
+  if(!state.qada||typeof state.qada!=="object")state.qada={};
+  if(!state.qada.total||typeof state.qada.total!=="object")state.qada.total={};
+  if(!state.qada.done||typeof state.qada.done!=="object")state.qada.done={};
+  if(!state.qada.log||typeof state.qada.log!=="object")state.qada.log={};
+  if(!(state.qada.dailyTarget>=0))state.qada.dailyTarget=5;
+  if(!state.challenges||typeof state.challenges!=="object")state.challenges={};
+  if(!Array.isArray(state.customChallenges))state.customChallenges=[];
+  if(!Array.isArray(state.library))state.library=[];
+  if(!state.journal||typeof state.journal!=="object")state.journal={};
+  if(!state.timelog||typeof state.timelog!=="object")state.timelog={};
+  if(state.timer&&typeof state.timer!=="object")state.timer=null;
+  return state;
+}
+function armConfirm(el,confirmText,fn){
+  if(el.getAttribute("data-armed")==="1"){fn();return}
+  var old=el.textContent;
+  el.setAttribute("data-armed","1");el.textContent=confirmText;
+  setTimeout(function(){
+    if(document.body.contains(el)){
+      el.removeAttribute("data-armed");el.textContent=old;
+    }
+  },4000);
+}
+
+/* ---------- قضاء الصلوات الفائتة ---------- */
+var QADA_NAMES=["الفجر","الظهر","العصر","المغرب","العشاء","الوتر"];
+var qadaSel={"الفجر":true,"الظهر":true,"العصر":true,"المغرب":true,
+  "العشاء":true,"الوتر":false};
+function qadaState(){ensureGrowth();return state.qada}
+function qadaNum(obj,name){var n=parseInt(obj[name],10);return n>0?n:0}
+function qadaRemaining(name){
+  var q=qadaState();
+  return Math.max(0,qadaNum(q.total,name)-qadaNum(q.done,name));
+}
+function qadaSums(){
+  var q=qadaState(),total=0,done=0,rem=0;
+  QADA_NAMES.forEach(function(n){
+    total+=qadaNum(q.total,n);done+=Math.min(qadaNum(q.done,n),qadaNum(q.total,n));
+    rem+=qadaRemaining(n);
+  });
+  return {total:total,done:done,rem:rem,
+    pct:total?Math.round(done/total*100):0,
+    today:qadaNum(q.log,todayKey())};
+}
+function qadaSelectedNames(){
+  return QADA_NAMES.filter(function(n){return qadaSel[n]});
+}
+function qadaPeriodDays(){
+  var from=fld("qada:from"),to=fld("qada:to");
+  if(!from||!to)return 0;
+  var a=parseKey(from),b=parseKey(to);
+  var diff=Math.round((Date.UTC(b.y,b.m,b.d)-Date.UTC(a.y,a.m,a.d))/86400000);
+  return diff>=0?diff+1:0;
+}
+function qadaApproxDays(){
+  var y=parseFloat(fld("qada:years"))||0,
+      mo=parseFloat(fld("qada:months"))||0,
+      d=parseFloat(fld("qada:days"))||0;
+  return Math.round(y*365+mo*30+d);
+}
+function qadaAddEstimate(days){
+  var names=qadaSelectedNames(),q=qadaState();
+  if(!days||days<1){toast("حدد الفترة الأول عشان نحسب التقدير");return}
+  if(!names.length){toast("اختار صلاة واحدة على الأقل");return}
+  names.forEach(function(n){q.total[n]=qadaNum(q.total,n)+days});
+  saveState();renderKeepScroll();
+  toast("اتضاف التقدير: "+days+" صلاة لكل صلاة مختارة ✓");
+}
+function vQada(){
+  var q=qadaState(),s=qadaSums();
+  var rows=QADA_NAMES.map(function(n){
+    var total=qadaNum(q.total,n),done=Math.min(qadaNum(q.done,n),total),
+        rem=qadaRemaining(n),pct=total?Math.round(done/total*100):0;
+    return '<div class="qada-row"><div class="qhead">'+
+      '<span class="qname">صلاة '+n+(n==="الوتر"?' <span class="pill">اختياري</span>':"")+"</span>"+
+      '<span class="pill">المتبقي '+rem+"</span>"+
+      '<span class="pill">قضيت '+done+" من "+total+"</span></div>"+
+      '<div class="bar" role="img" aria-label="تقدم قضاء '+n+" "+pct+' بالمائة">'+
+      '<i style="width:'+pct+'%"></i></div>'+
+      '<div class="qada-btns">'+
+      '<button class="btn small" type="button" data-qada-inc="'+n+'">قضيت واحدة ✓</button>'+
+      '<button class="btn ghost small" type="button" data-qada-inc5="'+n+'">قضيت ٥</button>'+
+      '<button class="btn ghost small" type="button" data-qada-dec="'+n+'">تراجع واحدة</button>'+
+      "</div></div>";
+  }).join("");
+  var selChips=QADA_NAMES.map(function(n){
+    return '<button type="button" class="tog" data-qada-sel="'+n+
+      '" aria-pressed="'+!!qadaSel[n]+'">'+n+"</button>";
+  }).join("");
+  var pd=qadaPeriodDays(),ad=qadaApproxDays(),selN=qadaSelectedNames().length;
+  var finish="";
+  if(s.rem>0&&q.dailyTarget>0){
+    var fd=addDays(TODAY.y,TODAY.m,TODAY.d,Math.ceil(s.rem/q.dailyTarget)-1);
+    finish="لو قضيت <b>"+q.dailyTarget+"</b> كل يوم، تخلّص على "+
+      dateText(fd.y,fd.m,fd.d)+" بإذن الله.";
+  }
+  return '<section class="card"><h2>قضاء الصلوات الفائتة</h2>'+
+    '<p class="lede">فاتتك صلوات ومش عارف عددها بالظبط؟ قدّرها من تحت، '+
+    "وبعدين تابع قضاءها صلاة صلاة لحد ما تخلص. التقدير ده للمتابعة "+
+    "والتشجيع، ولو عايز الحكم الشرعي في حالتك اسأل أهل العلم.</p>"+
+    '<div class="stat-grid">'+
+      '<div class="stat"><b>'+s.rem+'</b><span>المتبقي الكلي</span></div>'+
+      '<div class="stat"><b>'+s.done+'</b><span>قضيت لحد دلوقتي</span></div>'+
+      '<div class="stat"><b>'+s.pct+'٪</b><span>نسبة الإنجاز</span></div>'+
+      '<div class="stat"><b>'+s.today+'</b><span>قضيت النهاردة</span></div>'+
+    "</div>"+
+    '<div class="bar" style="margin:14px 0"><i style="width:'+s.pct+'%"></i></div>'+
+    (s.total&&!s.rem?'<p class="lede"><b>ما شاء الله، خلّصت كل اللي قدّرته ✓</b> تقبل الله منك.</p>':"")+
+    '<div class="grow-row"><label class="f" style="margin:0;flex:1 1 180px"><span>هدف القضاء اليومي (عدد الصلوات)</span>'+
+    '<input type="number" inputmode="numeric" min="0" id="qada-target" value="'+
+      q.dailyTarget+'" aria-label="هدف القضاء اليومي"></label></div>'+
+    (finish?'<p class="note" style="margin-top:10px">'+finish+"</p>":"")+
+    "</section>"+
+  '<section class="card"><h2>تابع القضاء صلاة صلاة</h2>'+
+    '<p class="lede">كل ما تقضي صلاة اضغط «قضيت واحدة» جنبها، والمتبقي هيقل على طول.</p>'+
+    rows+"</section>"+
+  '<section class="card"><h2>تقدير عدد الصلوات الفائتة</h2>'+
+    '<h3>اختار الصلوات اللي فاتتك</h3><div class="togs" style="margin-bottom:16px">'+
+      selChips+"</div>"+
+    "<h3>١) من تاريخ لتاريخ</h3>"+
+    '<div class="grid2">'+
+      textIn("qada:from","من تاريخ","","date")+
+      textIn("qada:to","إلى تاريخ","","date")+
+    "</div>"+
+    '<p class="note">'+(pd?
+      "الفترة دي "+pd+" يوم — يعني "+pd+" صلاة من كل صلاة مختارة ("+
+      (pd*selN)+" صلاة في الكل).":
+      "اختار تاريخ البداية والنهاية وهنحسب لك عدد الأيام.")+"</p>"+
+    '<div class="btnrow"><button class="btn" type="button" data-qada-apply="period">'+
+      "احسب وضيف للمتبقي</button></div>"+
+    '<hr class="sep"><h3>٢) مدة تقريبية</h3>'+
+    '<div class="grid3">'+
+      textIn("qada:years","سنين","0","number")+
+      textIn("qada:months","شهور","0","number")+
+      textIn("qada:days","أيام","0","number")+
+    "</div>"+
+    '<p class="note">'+(ad?
+      "المدة دي حوالي "+ad+" يوم — يعني "+ad+" صلاة من كل صلاة مختارة ("+
+      (ad*selN)+" صلاة في الكل). السنة بتتحسب ٣٦٥ يوم والشهر ٣٠ يوم.":
+      "اكتب المدة اللي فاتتك فيها الصلوات تقريبًا، ولو مش متأكد زوّد شوية احتياطًا.")+"</p>"+
+    '<div class="btnrow"><button class="btn" type="button" data-qada-apply="approx">'+
+      "احسب وضيف للمتبقي</button></div>"+
+    '<hr class="sep"><h3>٣) عدد مباشر لكل صلاة</h3>'+
+    '<p class="lede">لو عارف العدد أو عايز تزود صلاة معينة بس، اكتبه هنا.</p>'+
+    '<div class="grid3">'+QADA_NAMES.map(function(n){
+      return '<label class="f"><span>'+n+'</span>'+
+        '<input type="number" inputmode="numeric" min="0" data-qada-direct="'+n+
+        '" placeholder="0" aria-label="عدد صلوات '+n+' الفائتة"></label>';
+    }).join("")+"</div>"+
+    '<div class="btnrow"><button class="btn" type="button" data-qada-apply="direct">'+
+      "ضيف الأعداد دي للمتبقي</button>"+
+    '<button class="btn ghost" type="button" data-qada-reset="1">'+
+      "تصفير التقدير والمتابعة</button></div>"+
+    '<p class="note">أي تقدير جديد بيضاف على المتبقي الحالي، فتقدر تزود على دفعات. '+
+    "التصفير بيمسح التقدير واللي قضيته كله.</p></section>";
+}
+
+/* ---------- التحديات الجاهزة ---------- */
+var CHALLENGES=[
+ ["fajr7","صلاة الفجر ٧ أيام","صلّي الفجر في وقتها ٧ أيام. بيتحسب لوحده من تعليمك على الفجر في صفحة «اليوم».",7,"يوم","fajr"],
+ ["prayers7","الصلوات الخمس ٧ أيام","حافظ على الصلوات الخمس كلها ٧ أيام. بيتحسب لوحده من صفحة «اليوم».",7,"يوم","prayers"],
+ ["adhkar7","أذكار الصباح والمساء ٧ أيام","اقرأ أذكار الصباح والمساء كل يوم لمدة أسبوع. بيتحسب لوحده من صفحة «اليوم».",7,"يوم","adhkar"],
+ ["wird30","ورد قرآن ٣٠ يوم","اقرأ وردك من المصحف كل يوم لمدة شهر، وعلّم «ورد قرآن» في صفحة «اليوم».",30,"يوم","wird"],
+ ["hifz14","حفظ آية كل يوم — ١٤ يوم","احفظ آية واحدة جديدة كل يوم، وسمّعها لنفسك من المصحف هنا.",14,"يوم","manual"],
+ ["sadaqa7","صدقة يومية ٧ أيام","تصدّق كل يوم ولو بمبلغ بسيط أو بمعروف لأي حد.",7,"يوم","manual"],
+ ["qiyam7","قيام الليل ٧ أيام","ركعتين قيام قبل النوم أو قبل الفجر، كل يوم لمدة أسبوع.",7,"يوم","manual"],
+ ["siyam8","صيام الاثنين والخميس","صوم الاثنين والخميس لمدة ٤ أسابيع — ٨ أيام صيام.",8,"مرة","manual"],
+ ["reading14","قراءة ١٠ صفحات — ١٤ يوم","اقرأ ١٠ صفحات من كتاب نافع كل يوم، وتابع كتابك في «الكتب والدورات».",14,"يوم","manual"],
+ ["walk14","مشي أو رياضة ١٤ يوم","امشِ أو اتمرّن كل يوم، ولو ٢٠ دقيقة بس.",14,"يوم","manual"],
+ ["social7","تقليل السوشيال ميديا ٧ أيام","قلّل ساعة من الموبايل والسوشيال ميديا كل يوم، وحطها في حاجة أنفع.",7,"يوم","manual"],
+ ["sleep7","النوم بدري ٧ أيام","نام بدري ساعة عن معادك المعتاد عشان تصحى للفجر نشيط.",7,"يوم","manual"],
+ ["gratitude14","امتنان يومي ١٤ يوم","اكتب ٣ حاجات ممتن لها كل يوم في «امتنان اليوم» بصفحة «اليوم». بيتحسب لوحده.",14,"يوم","gratitude"],
+ ["family7","بر وصلة رحم ٧ أيام","كل يوم: مكالمة أو زيارة أو خدمة لوالديك أو حد من أهلك.",7,"يوم","manual"]
+];
+function allChallenges(){
+  ensureGrowth();
+  var list=CHALLENGES.slice();
+  state.customChallenges.forEach(function(c){
+    list.push([c.id,c.title,"تحدي عملته بنفسك — علّم كل يوم تخلصه.",c.target,"يوم","manual",true]);
+  });
+  return list;
+}
+function challengeEntry(id){
+  ensureGrowth();
+  var e=state.challenges[id];
+  if(!e||typeof e!=="object")return null;
+  if(!e.days||typeof e.days!=="object")e.days={};
+  return e;
+}
+function challengeQualifies(auto,p){
+  var k=key(p.y,p.m,p.d);
+  if(auto==="fajr")return tog("day:"+k+":prayer:الفجر");
+  if(auto==="prayers")return prayersDoneOn(p.y,p.m,p.d)===5;
+  if(auto==="adhkar")return adhkarDoneOn(p.y,p.m,p.d)===2;
+  if(auto==="wird")return tog("day:"+k+":dhikr:ورد قرآن");
+  if(auto==="gratitude")return !!String(fld("day:"+k+":gratitude")).trim();
+  return false;
+}
+function challengeProgress(ch){
+  var e=challengeEntry(ch[0]);
+  if(!e||!e.start)return {started:false,done:0,today:false,streak:0};
+  var start=parseKey(e.start),t=todayParts(),done=0,i;
+  var span=Math.round((Date.UTC(t.y,t.m,t.d)-
+    Date.UTC(start.y,start.m,start.d))/86400000);
+  if(span<0)span=0;
+  if(span>730)span=730;
+  for(i=0;i<=span;i++){
+    var p=addDays(start.y,start.m,start.d,i);
+    if(ch[5]==="manual"?!!e.days[key(p.y,p.m,p.d)]
+       :challengeQualifies(ch[5],p))done++;
+  }
+  var todayDone=ch[5]==="manual"?!!e.days[todayKey()]
+    :challengeQualifies(ch[5],t);
+  var streak=0,cur={y:t.y,m:t.m,d:t.d};
+  function dayOk(p){
+    if(key(p.y,p.m,p.d)<e.start)return false;
+    return ch[5]==="manual"?!!e.days[key(p.y,p.m,p.d)]
+      :challengeQualifies(ch[5],p);
+  }
+  if(!dayOk(cur))cur=addDays(cur.y,cur.m,cur.d,-1);
+  while(streak<730&&dayOk(cur)){streak++;cur=addDays(cur.y,cur.m,cur.d,-1)}
+  return {started:true,done:done,today:todayDone,streak:streak,start:e.start,
+    complete:done>=ch[3]};
+}
+function vChallenges(){
+  var cards=allChallenges().map(function(ch){
+    var pr=challengeProgress(ch),pct=Math.min(100,Math.round(pr.done/ch[3]*100));
+    var body="";
+    if(!pr.started){
+      body='<div class="btnrow" style="margin:0">'+
+        '<button class="btn small" type="button" data-ch-start="'+ch[0]+
+        '">ابدأ التحدي من النهاردة</button>'+
+        (ch[6]?'<button class="btn ghost small" type="button" data-ch-del="'+ch[0]+
+          '">حذف</button>':"")+"</div>";
+    }else{
+      body='<div class="lib-prog"><div class="bar" role="img" aria-label="تقدم التحدي '+
+        pct+' بالمائة"><i style="width:'+pct+'%"></i></div>'+
+        '<span class="lib-pct">'+pct+"٪</span></div>"+
+        '<div class="feat-meta"><span class="pill">'+
+          Math.min(pr.done,ch[3])+" من "+ch[3]+" "+ch[4]+"</span>"+
+        '<span class="pill">بدأ '+dateText(parseKey(pr.start).y,
+          parseKey(pr.start).m,parseKey(pr.start).d)+"</span>"+
+        (pr.streak?'<span class="pill">سلسلة '+pr.streak+" يوم</span>":"")+
+        (pr.complete?'<span class="pill">تم التحدي ✓</span>':
+          pr.today?'<span class="pill">خلّصت النهاردة ✓</span>':
+          '<span class="pill">لسه النهاردة</span>')+"</div>"+
+        '<div class="btnrow" style="margin:0">'+
+        (pr.complete?
+          '<button class="btn small" type="button" data-ch-start="'+ch[0]+
+            '">ابدأه من جديد</button>':
+          ch[5]==="manual"?
+          '<button class="btn small" type="button" data-ch-mark="'+ch[0]+'">'+
+            (pr.today?"شيل تعليم النهاردة":"علّم إني خلّصت النهاردة ✓")+"</button>":
+          '<button class="btn small" type="button" data-ch-today="1">'+
+            "علّم من صفحة «اليوم»</button>")+
+        '<button class="btn ghost small" type="button" data-ch-reset="'+ch[0]+
+          '">إنهاء وتصفير</button>'+
+        (ch[6]?'<button class="btn ghost small" type="button" data-ch-del="'+ch[0]+
+          '">حذف</button>':"")+"</div>";
+    }
+    return '<div class="feat-card'+(pr.complete?" done":"")+'"><h3>'+esc(ch[1])+
+      '</h3><p class="sub">'+esc(ch[2])+"</p>"+body+"</div>";
+  }).join("");
+  var active=allChallenges().filter(function(ch){
+    var pr=challengeProgress(ch);return pr.started&&!pr.complete}).length;
+  var doneToday=allChallenges().filter(function(ch){
+    var pr=challengeProgress(ch);return pr.started&&pr.today}).length;
+  return '<section class="card"><h2>التحديات</h2>'+
+    '<p class="lede">تحديات جاهزة تشجعك على الاستمرار: ابدأ تحدي واحد أو اتنين، '+
+    "وعلّم كل يوم تخلصه. تحديات الصلاة والأذكار والورد والامتنان بتتحسب لوحدها "+
+    "من تعليمك في صفحة «اليوم».</p>"+
+    '<div class="stat-grid" style="grid-template-columns:1fr 1fr">'+
+      '<div class="stat"><b>'+active+'</b><span>تحدي شغال دلوقتي</span></div>'+
+      '<div class="stat"><b>'+doneToday+'</b><span>تحدي خلّصت منه النهاردة</span></div>'+
+    "</div></section>"+
+  '<section class="card"><div class="feat-grid">'+cards+"</div></section>"+
+  '<section class="card"><h2>اعمل تحدي على ذوقك</h2>'+
+    '<div class="grow-row">'+
+      '<input type="text" id="ch-new-title" placeholder="اسم التحدي… مثال: أذكار بعد كل صلاة" aria-label="اسم التحدي الجديد">'+
+      '<input type="number" inputmode="numeric" id="ch-new-target" min="1" value="7" aria-label="عدد أيام التحدي" style="max-width:110px">'+
+      '<button class="btn" type="button" id="ch-add">إضافة تحدي</button>'+
+    "</div><p class=\"note\">الرقم هو عدد الأيام اللي عايز تكملها.</p></section>";
+}
+
+/* ---------- متابعة الكتب والدورات ---------- */
+function libraryStats(){
+  ensureGrowth();
+  var inProg=0,done=0,pctSum=0;
+  state.library.forEach(function(b){
+    var total=parseFloat(b.total)||0,cur=parseFloat(b.current)||0;
+    if(total>0&&cur>=total)done++;else inProg++;
+    pctSum+=total>0?Math.min(100,cur/total*100):0;
+  });
+  return {inProg:inProg,done:done,
+    avg:state.library.length?Math.round(pctSum/state.library.length):0};
+}
+function vLibrary(){
+  ensureGrowth();
+  var st=libraryStats();
+  var cards=state.library.map(function(b,i){
+    var total=parseFloat(b.total)||0,cur=Math.min(parseFloat(b.current)||0,total||1e9);
+    var pct=total>0?Math.min(100,Math.round(cur/total*100)):0;
+    var finished=total>0&&cur>=total;
+    return '<div class="feat-card'+(finished?" done":"")+'">'+
+      '<div class="grow-row"><input type="text" data-lib="'+i+':title" value="'+
+        esc(b.title)+'" aria-label="اسم الكتاب أو الدورة">'+
+      '<span class="pill">'+esc(b.kind||"كتاب")+(finished?" — خلّصته ✓":"")+"</span>"+
+      '<button class="del" type="button" data-lib-del="'+i+
+        '" aria-label="حذف" style="width:44px;height:44px;border-radius:12px;'+
+        'border:1.5px solid var(--line);background:var(--paper);color:var(--red);'+
+        'font-weight:900">✕</button></div>'+
+      '<div class="lib-prog"><div class="bar" role="img" aria-label="نسبة الإنجاز '+
+        pct+' بالمائة"><i id="lib-bar-'+i+'" style="width:'+pct+'%"></i></div>'+
+      '<span class="lib-pct" id="lib-pct-'+i+'">'+pct+"٪</span></div>"+
+      '<div class="grow-row">'+
+        '<label class="f" style="margin:0;flex:1 1 110px"><span>وصلت لـ</span>'+
+        '<input type="number" inputmode="numeric" min="0" data-lib="'+i+
+          ':current" value="'+esc(b.current)+'" aria-label="وصلت لحد فين"></label>'+
+        '<label class="f" style="margin:0;flex:1 1 110px"><span>من إجمالي</span>'+
+        '<input type="number" inputmode="numeric" min="0" data-lib="'+i+
+          ':total" value="'+esc(b.total)+'" aria-label="الإجمالي"></label>'+
+        '<span class="pill">'+esc(b.unit||"صفحة")+"</span></div>"+
+      '<div class="btnrow">'+
+        '<button class="btn small" type="button" data-lib-step="'+i+':1">+١</button>'+
+        '<button class="btn small" type="button" data-lib-step="'+i+':5">+٥</button>'+
+        '<button class="btn small" type="button" data-lib-step="'+i+':10">+١٠</button>'+
+        '<button class="btn ghost small" type="button" data-lib-step="'+i+':-1">−١</button>'+
+        (finished?"":'<button class="btn ghost small" type="button" data-lib-finish="'+
+          i+'">خلّصته ✓</button>')+
+      "</div>"+
+      '<label class="f" style="margin:12px 0 0"><span>ملاحظة أو أهم فايدة</span>'+
+      '<input type="text" data-lib="'+i+':note" value="'+esc(b.note||"")+
+        '" placeholder="وصلت لفين؟ وإيه أهم حاجة اتعلمتها؟"></label>'+
+      "</div>";
+  }).join("");
+  return '<section class="card"><h2>الكتب والدورات</h2>'+
+    '<p class="lede">تابع قراءتك ودوراتك: سجّل الكتاب أو الدورة وعدد صفحاته أو دروسه، '+
+    "وكل ما تتقدم زوّد الرقم وشوف نسبة إنجازك بتكبر.</p>"+
+    '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">'+
+      '<div class="stat"><b>'+st.inProg+'</b><span>شغال فيهم</span></div>'+
+      '<div class="stat"><b>'+st.done+'</b><span>خلّصتهم</span></div>'+
+      '<div class="stat"><b>'+st.avg+'٪</b><span>متوسط الإنجاز</span></div>'+
+    "</div></section>"+
+  '<section class="card"><h2>ضيف كتاب أو دورة</h2>'+
+    '<div class="grow-row">'+
+      '<input type="text" id="lib-new-title" placeholder="اسم الكتاب أو الدورة…" aria-label="اسم الكتاب أو الدورة الجديد">'+
+      '<select id="lib-new-kind" aria-label="النوع"><option>كتاب</option><option>دورة</option></select>'+
+      '<input type="number" inputmode="numeric" id="lib-new-total" min="1" placeholder="الإجمالي" aria-label="إجمالي الصفحات أو الدروس" style="max-width:120px">'+
+      '<select id="lib-new-unit" aria-label="الوحدة"><option>صفحة</option><option>درس</option>'+
+      '<option>محاضرة</option><option>فصل</option><option>جزء</option><option>دقيقة</option></select>'+
+      '<button class="btn" type="button" id="lib-add">إضافة</button>'+
+    "</div></section>"+
+  (state.library.length?
+    '<section class="card"><div class="feat-grid">'+cards+"</div></section>":
+    '<section class="card"><p class="lede">لسه ما ضفتش كتب أو دورات — ضيف أول واحد من فوق وابدأ النهاردة ولو بـ١٠ صفحات.</p></section>');
+}
+
+/* ---------- مفكرتي: يوميات بتاريخ كل يوم ---------- */
+var journalSel=null;
+var JOURNAL_PROMPTS=[
+ "إيه أحلى حاجة حصلت النهاردة؟",
+ "إيه الحاجة اللي شاغلة بالك دلوقتي؟",
+ "اتعلمت إيه جديد النهاردة؟",
+ "لو تقدر تغيّر حاجة واحدة في يومك، تبقى إيه؟",
+ "مين الشخص اللي أثّر فيك النهاردة وليه؟",
+ "إيه الخطوة الصغيرة اللي تقدر تعملها بكرة وتفرق معاك؟",
+ "اكتب عن نعمة عندك ومش واخد بالك منها.",
+ "إيه أصعب لحظة النهاردة، وعدّيتها إزاي؟",
+ "إيه الحاجة اللي نفسك تبدأها ومأجلها؟",
+ "لو هتكتب رسالة لنفسك بعد سنة، هتقول إيه؟",
+ "إيه الإنجاز الصغير اللي عملته النهاردة وفخور بيه؟",
+ "فكرة أو خاطرة جت في بالك النهاردة وتستاهل تتسجل.",
+ "إيه الحاجة اللي تقدر تسيبها عشان يومك يبقى أخف؟",
+ "ادعي لنفسك ولأهلك دعوة من قلبك واكتبها هنا."
+];
+var JOURNAL_MOODS=["مبسوط","هادي","ممتن","تعبان","مضغوط","زعلان"];
+function journalEntry(k){
+  ensureGrowth();
+  if(!state.journal[k]||typeof state.journal[k]!=="object")
+    state.journal[k]={title:"",text:"",mood:""};
+  return state.journal[k];
+}
+function journalHas(k){
+  ensureGrowth();
+  var e=state.journal[k];
+  return !!(e&&(String(e.text||"").trim()||String(e.title||"").trim()));
+}
+function vJournal(){
+  ensureGrowth();
+  if(!journalSel)journalSel=todayParts();
+  var p=journalSel,k=key(p.y,p.m,p.d),e=journalEntry(k);
+  var dayOfYear=Math.floor((Date.UTC(p.y,p.m,p.d)-Date.UTC(p.y,0,0))/86400000);
+  var prompt=JOURNAL_PROMPTS[((dayOfYear%JOURNAL_PROMPTS.length)+
+    JOURNAL_PROMPTS.length)%JOURNAL_PROMPTS.length];
+  var words=String(e.text||"").trim()?
+    String(e.text).trim().split(/\s+/).length:0;
+  var moods=JOURNAL_MOODS.map(function(mo){
+    return '<button type="button" class="tog gold" data-journal-mood="'+mo+
+      '" aria-pressed="'+(e.mood===mo)+'">'+mo+"</button>";
+  }).join("");
+  var past=Object.keys(state.journal).filter(journalHas).sort().reverse()
+    .slice(0,30).map(function(dk){
+      var dp=parseKey(dk),en=state.journal[dk];
+      var snip=String(en.title||en.text||"").replace(/\s+/g," ");
+      return '<button type="button" class="entry-item" data-journal-open="'+dk+'">'+
+        "<b>"+dateText(dp.y,dp.m,dp.d)+"</b> — "+hijriText(dp.y,dp.m,dp.d)+
+        (en.mood?' <span class="pill">'+esc(en.mood)+"</span>":"")+
+        '<span class="snippet">'+esc(snip)+"</span></button>";
+    }).join("");
+  return '<section class="card"><div class="cal-head">'+
+    '<button class="navbtn" type="button" data-journal-step="-1" aria-label="اليوم السابق">›</button>'+
+    '<div><h2 style="margin:0">مفكرتي</h2>'+
+    '<span class="pill">'+dateText(p.y,p.m,p.d)+"</span> "+
+    '<span class="pill">'+hijriText(p.y,p.m,p.d)+"</span>"+
+    (isToday(p.y,p.m,p.d)?' <span class="pill" style="background:var(--red);color:#fff">النهاردة</span>':"")+
+    '</div><span class="sp"></span>'+
+    (isToday(p.y,p.m,p.d)?"":
+      '<button class="btn ghost small" type="button" data-journal-today="1">النهاردة</button>')+
+    '<input type="date" id="journal-pick" value="'+k+'" style="width:auto" aria-label="اختر يوم المفكرة">'+
+    '<button class="navbtn" type="button" data-journal-step="1" aria-label="اليوم التالي">‹</button></div>'+
+    '<p class="lede">يومياتك وأفكارك وخواطرك، كل يوم لوحده بتاريخه — '+
+    "منفصلة عن الملاحظات الحرة، وبتتحفظ على جهازك أنت بس.</p>"+
+    '<p class="prompt-box">'+esc(prompt)+"</p>"+
+    '<h3>مزاجك النهاردة؟</h3><div class="togs" style="margin-bottom:14px">'+moods+"</div>"+
+    '<label class="f"><span>عنوان اليوم (اختياري)</span>'+
+    '<input type="text" data-journal-field="title" value="'+esc(e.title)+
+      '" placeholder="يوم عنوانه إيه؟"></label>'+
+    '<label class="f"><span>اكتب يومياتك</span>'+
+    '<textarea class="journal-area" data-journal-field="text" '+
+      'placeholder="اكتب براحتك… اللي حصل، اللي حسيت بيه، واللي بتفكر فيه">'+
+      esc(e.text)+"</textarea></label>"+
+    '<p class="note"><span id="journal-words">'+words+"</span> كلمة — "+
+    "بيتحفظ لوحده وانت بتكتب، على جهازك بس.</p>"+
+    (journalHas(k)?
+      '<div class="btnrow"><button class="btn ghost small" type="button" '+
+      'data-journal-del="1">حذف يومية اليوم ده</button></div>':"")+
+    "</section>"+
+  '<section class="card"><h2>يومياتك اللي فاتت</h2>'+
+    (past?'<div class="entry-list">'+past+"</div>":
+      '<p class="lede">لسه ما كتبتش يوميات — ابدأ النهاردة ولو بسطرين.</p>')+
+    "</section>";
+}
+
+/* ---------- مراقبة الوقت بالتسجيل اليدوي ---------- */
+var TIME_CATS=["شغل","نوم","عبادة وقرآن","عائلة","موبايل وسوشيال ميديا",
+  "دراسة وقراءة","رياضة","مواصلات","راحة وترفيه","أخرى"];
+var timeSel=null,timeCatSel="شغل";
+function timelogDay(k){
+  ensureGrowth();
+  if(!state.timelog[k]||typeof state.timelog[k]!=="object")state.timelog[k]={};
+  return state.timelog[k];
+}
+function timelogTotal(k){
+  var d=timelogDay(k),sum=0;
+  TIME_CATS.forEach(function(c){sum+=parseFloat(d[c])||0});
+  return sum;
+}
+function timeAdd(k,cat,mins){
+  var d=timelogDay(k);
+  d[cat]=Math.max(0,(parseFloat(d[cat])||0)+mins);
+  if(!d[cat])delete d[cat];
+  saveState();
+}
+function timeBarRows(totals){
+  var max=0,sum=0;
+  TIME_CATS.forEach(function(c){
+    var v=parseFloat(totals[c])||0;sum+=v;if(v>max)max=v});
+  var rows=TIME_CATS.filter(function(c){return (parseFloat(totals[c])||0)>0})
+    .sort(function(a,b){return (totals[b]||0)-(totals[a]||0)})
+    .map(function(c){
+      var v=parseFloat(totals[c])||0;
+      var w=max?Math.round(v/max*100):0;
+      var share=sum?Math.round(v/sum*100):0;
+      return '<div class="bar-row"><span class="bl">'+esc(c)+
+        '</span><div class="bar"><i style="width:'+w+'%"></i></div>'+
+        '<span class="bv">'+fmtMins(v)+" • "+share+"٪</span></div>";
+    }).join("");
+  return rows||'<p class="note">لسه ما سجلتش وقت — ضيف أول حاجة من فوق.</p>';
+}
+function timerElapsedText(){
+  ensureGrowth();
+  if(!state.timer||!state.timer.startedAt)return "00:00:00";
+  var sec=Math.max(0,Math.floor((Date.now()-state.timer.startedAt)/1000));
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return pad(h)+":"+pad(m)+":"+pad(s);
+}
+function vTimelog(){
+  ensureGrowth();
+  if(!timeSel)timeSel=todayParts();
+  var p=timeSel,k=key(p.y,p.m,p.d),day=timelogDay(k),total=timelogTotal(k);
+  var catChips=TIME_CATS.map(function(c){
+    return '<button type="button" class="tog" data-time-cat="'+c+
+      '" aria-pressed="'+(timeCatSel===c)+'">'+c+"</button>";
+  }).join("");
+  var adjust=TIME_CATS.filter(function(c){return (parseFloat(day[c])||0)>0})
+    .map(function(c){
+      return '<div class="grow-row" style="margin-bottom:8px">'+
+        '<b style="flex:1 1 130px">'+esc(c)+" — "+fmtMins(day[c])+"</b>"+
+        '<button class="btn ghost small" type="button" data-time-adj="'+c+
+          '" data-delta="15">+١٥ دقيقة</button>'+
+        '<button class="btn ghost small" type="button" data-time-adj="'+c+
+          '" data-delta="-15">−١٥</button>'+
+        '<button class="btn ghost small" type="button" data-time-clear="'+c+
+          '">مسح</button></div>';
+    }).join("");
+  var weekDays=lastDays(7),weekTotals={},weekSum=0;
+  weekDays.forEach(function(d){
+    var dk=key(d.y,d.m,d.d),dd=timelogDay(dk);
+    TIME_CATS.forEach(function(c){
+      weekTotals[c]=(weekTotals[c]||0)+(parseFloat(dd[c])||0)});
+    weekSum+=timelogTotal(dk);
+  });
+  var maxDay=0;
+  weekDays.forEach(function(d){
+    maxDay=Math.max(maxDay,timelogTotal(key(d.y,d.m,d.d)))});
+  var cols=weekDays.map(function(d){
+    var tot=timelogTotal(key(d.y,d.m,d.d));
+    var h=maxDay?Math.max(3,Math.round(tot/maxDay*100)):3;
+    return '<div class="col" title="'+esc(dateText(d.y,d.m,d.d))+" — "+
+      fmtMins(tot)+'"><i style="height:'+h+'%"></i><span>'+
+      DOW[dowOf(d.y,d.m,d.d)].slice(0,4)+" "+d.d+"</span></div>";
+  }).join("");
+  var timer=state.timer;
+  return '<section class="card"><div class="cal-head">'+
+    '<button class="navbtn" type="button" data-time-step="-1" aria-label="اليوم السابق">›</button>'+
+    '<div><h2 style="margin:0">مراقبة الوقت</h2>'+
+    '<span class="pill">'+dateText(p.y,p.m,p.d)+"</span> "+
+    (isToday(p.y,p.m,p.d)?'<span class="pill" style="background:var(--red);color:#fff">النهاردة</span>':"")+
+    '</div><span class="sp"></span>'+
+    (isToday(p.y,p.m,p.d)?"":
+      '<button class="btn ghost small" type="button" data-time-today="1">النهاردة</button>')+
+    '<input type="date" id="time-pick" value="'+k+'" style="width:auto" aria-label="اختر يوم الوقت">'+
+    '<button class="navbtn" type="button" data-time-step="1" aria-label="اليوم التالي">‹</button></div>'+
+    '<p class="lede">سجّل يومك راح في إيه بضغطة واحدة، عشان تعرف وقتك بيضيع فين. '+
+    "التسجيل يدوي لأن الموقع ما يقدرش يراقب استخدام موبايلك لوحده.</p>"+
+    '<div class="stat-grid" style="grid-template-columns:1fr 1fr">'+
+      '<div class="stat"><b>'+fmtMins(total)+'</b><span>سجلته في اليوم ده</span></div>'+
+      '<div class="stat"><b>'+fmtMins(Math.max(0,1440-total))+
+        '</b><span>باقي من ٢٤ ساعة</span></div>'+
+    "</div></section>"+
+  '<section class="card"><h2>تسجيل سريع</h2>'+
+    "<h3>١) اختار النشاط</h3>"+
+    '<div class="time-cat-grid">'+catChips+"</div>"+
+    "<h3 style=\"margin-top:16px\">٢) ضيف الوقت</h3>"+
+    '<div class="dur-row">'+
+      '<button class="btn" type="button" data-time-add="15">+ ١٥ دقيقة</button>'+
+      '<button class="btn" type="button" data-time-add="30">+ نص ساعة</button>'+
+      '<button class="btn" type="button" data-time-add="60">+ ساعة</button>'+
+      '<button class="btn" type="button" data-time-add="120">+ ساعتين</button>'+
+    "</div>"+
+    '<div class="grow-row" style="margin-top:12px">'+
+      '<input type="number" inputmode="numeric" id="time-custom" min="1" '+
+        'placeholder="عدد دقائق تاني…" aria-label="عدد دقائق مخصص">'+
+      '<button class="btn ghost" type="button" id="time-custom-add">إضافة</button>'+
+    "</div>"+
+    '<hr class="sep"><h3>أو شغّل مؤقّت وانت بتعمل النشاط</h3>'+
+    '<div class="timer-box">'+
+      (timer?
+        '<div class="elapsed" id="timer-elapsed">'+timerElapsedText()+"</div>"+
+        '<p class="note">المؤقّت شغال على: <b>'+esc(timer.cat)+"</b></p>"+
+        '<button class="btn" type="button" id="timer-stop">وقف وسجّل الوقت</button>':
+        '<div class="elapsed" id="timer-elapsed">00:00:00</div>'+
+        '<p class="note">اختار النشاط من فوق واضغط ابدأ، ولما تخلص وقّف '+
+        "وهيتسجل الوقت لوحده.</p>"+
+        '<button class="btn" type="button" id="timer-start">ابدأ مؤقّت «'+
+          esc(timeCatSel)+"»</button>")+
+    "</div></section>"+
+  '<section class="card"><h2>يومك راح في إيه؟</h2>'+timeBarRows(day)+
+    (adjust?'<hr class="sep"><h3>تعديل سريع</h3>'+adjust:"")+"</section>"+
+  '<section class="card"><h2>آخر ٧ أيام</h2>'+
+    '<p class="lede">سجلت في الأسبوع كله <b>'+fmtMins(weekSum)+"</b>.</p>"+
+    '<div class="colchart" role="img" aria-label="رسم الوقت المسجل آخر سبعة أيام">'+
+      cols+"</div>"+
+    '<h3 style="margin-top:18px">الأسبوع حسب النشاط</h3>'+
+    timeBarRows(weekTotals)+"</section>";
+}
+
+/* ---------- تقرير محاسبة النفس الأسبوعي ---------- */
+var reportOffset=0;
+function reportData(){
+  ensureGrowth();
+  var end=addDays(TODAY.y,TODAY.m,TODAY.d,-7*reportOffset);
+  var start=addDays(end.y,end.m,end.d,-6);
+  var days=[],i;
+  for(i=0;i<7;i++)days.push(addDays(start.y,start.m,start.d,i));
+  var prayers=0,adhkar=0,wird=0,habits=0;
+  var perPrayer={},perHabit=[];
+  PRAYER_NAMES.forEach(function(n){perPrayer[n]=0});
+  state.habits.forEach(function(h,hi){perHabit[hi]=0});
+  days.forEach(function(d){
+    var k=key(d.y,d.m,d.d);
+    PRAYER_NAMES.forEach(function(n){
+      if(tog("day:"+k+":prayer:"+n)){perPrayer[n]++;prayers++}});
+    adhkar+=adhkarDoneOn(d.y,d.m,d.d);
+    if(tog("day:"+k+":dhikr:ورد قرآن"))wird++;
+    state.habits.forEach(function(h,hi){
+      if(habitDoneOn(hi,d.y,d.m,d.d)){perHabit[hi]++;habits++}});
+  });
+  var totalPossible=35+14+state.habits.length*7;
+  var score=totalPossible?
+    Math.round((prayers+adhkar+habits)/totalPossible*100):0;
+  var startK=key(start.y,start.m,start.d),endK=key(end.y,end.m,end.d);
+  var expWeek=0,expWeekCats={};
+  EXP_CATS.forEach(function(c){expWeekCats[c]=0});
+  Object.keys(state.expenses).forEach(function(mk){
+    (state.expenses[mk]||[]).forEach(function(e){
+      if(e.date&&e.date>=startK&&e.date<=endK){
+        var a=parseFloat(e.amount)||0;
+        expWeek+=a;
+        if(expWeekCats[e.cat]!==undefined)expWeekCats[e.cat]+=a;
+      }
+    });
+  });
+  var monthTot=expTotals(ymKey(end.y,end.m)),monthSum=0;
+  EXP_CATS.forEach(function(c){monthSum+=monthTot[c]});
+  var qadaWeek=0;
+  days.forEach(function(d){
+    qadaWeek+=qadaNum(qadaState().log,key(d.y,d.m,d.d))});
+  var timeTotals={},timeSum=0;
+  days.forEach(function(d){
+    var dd=timelogDay(key(d.y,d.m,d.d));
+    TIME_CATS.forEach(function(c){
+      var v=parseFloat(dd[c])||0;
+      timeTotals[c]=(timeTotals[c]||0)+v;timeSum+=v;
+    });
+  });
+  var journalDays=days.filter(function(d){
+    return journalHas(key(d.y,d.m,d.d))}).length;
+  var activeCh=allChallenges().map(function(ch){
+    return {ch:ch,pr:challengeProgress(ch)};
+  }).filter(function(x){return x.pr.started});
+  return {start:start,end:end,days:days,startK:startK,endK:endK,
+    prayers:prayers,perPrayer:perPrayer,adhkar:adhkar,wird:wird,
+    habits:habits,perHabit:perHabit,score:score,
+    expWeek:expWeek,expWeekCats:expWeekCats,
+    monthSum:monthSum,monthLabel:MONTHS[end.m]+" "+end.y,
+    qadaWeek:qadaWeek,qadaRem:qadaSums().rem,
+    timeTotals:timeTotals,timeSum:timeSum,
+    journalDays:journalDays,activeCh:activeCh,
+    library:libraryStats()};
+}
+function reportBar(label,val,max,suffix){
+  var pct=max?Math.min(100,Math.round(val/max*100)):0;
+  return '<div class="bar-row"><span class="bl">'+esc(label)+
+    '</span><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<span class="bv">'+val+(suffix||"")+"</span></div>";
+}
+function vReport(){
+  var r=reportData();
+  var dayRows=r.days.map(function(d){
+    var sc=dayScore(d.y,d.m,d.d);
+    return '<div class="bar-row"><span class="bl">'+
+      DOW[dowOf(d.y,d.m,d.d)]+" "+d.d+
+      '</span><div class="bar"><i style="width:'+sc.pct+'%"></i></div>'+
+      '<span class="bv">'+sc.pct+"٪</span></div>";
+  }).join("");
+  var prayerRows=PRAYER_NAMES.map(function(n){
+    return reportBar("صلاة "+n,r.perPrayer[n],7,"/٧");
+  }).join("");
+  var habitRows=state.habits.map(function(h,hi){
+    return reportBar(h,r.perHabit[hi],7,"/٧");
+  }).join("");
+  var expRows=EXP_CATS.filter(function(c){return r.expWeekCats[c]>0})
+    .map(function(c){
+      return '<div class="bar-row"><span class="bl">'+esc(c)+
+        '</span><div class="bar"><i style="width:'+
+        (r.expWeek?Math.round(r.expWeekCats[c]/r.expWeek*100):0)+
+        '%"></i></div><span class="bv">'+money(r.expWeekCats[c])+
+        "</span></div>";
+    }).join("");
+  var chRows=r.activeCh.length?r.activeCh.map(function(x){
+    return reportBar(x.ch[1],Math.min(x.pr.done,x.ch[3]),x.ch[3],
+      "/"+x.ch[3]);
+  }).join(""):'<p class="note">ما بدأتش تحديات لسه — ابدأ تحدي واحد من صفحة التحديات.</p>';
+  return '<section class="card"><div class="cal-head">'+
+    '<button class="navbtn" type="button" data-report-step="1" aria-label="الأسبوع السابق">›</button>'+
+    '<div><h2 style="margin:0">محاسبة النفس الأسبوعية</h2>'+
+    '<span class="pill">من '+dateText(r.start.y,r.start.m,r.start.d)+
+    " إلى "+dateText(r.end.y,r.end.m,r.end.d)+"</span></div>"+
+    '<span class="sp"></span>'+
+    (reportOffset>0?
+      '<button class="btn ghost small" type="button" data-report-step="-1">الأسبوع اللي بعده ‹</button>':"")+
+    "</div>"+
+    '<div class="report-score"><b>'+r.score+'٪</b>'+
+    "<span>إنجازك العام في الصلاة والأذكار والعادات</span></div>"+
+    '<div class="stat-grid" style="margin-top:14px">'+
+      '<div class="stat"><b>'+r.prayers+'/٣٥</b><span>صلوات الأسبوع</span></div>'+
+      '<div class="stat"><b>'+r.adhkar+'/١٤</b><span>أذكار صباح ومساء</span></div>'+
+      '<div class="stat"><b>'+r.wird+'/٧</b><span>ورد قرآن</span></div>'+
+      '<div class="stat"><b>'+r.habits+'</b><span>عادات اتعملت</span></div>'+
+    "</div>"+
+    "<h3 style=\"margin-top:18px\">إنجاز كل يوم</h3>"+dayRows+"</section>"+
+  '<section class="card"><h2>الصلاة والأذكار</h2>'+prayerRows+
+    reportBar("أذكار الصباح والمساء",r.adhkar,14,"/١٤")+
+    reportBar("ورد القرآن",r.wird,7,"/٧")+
+    '<hr class="sep"><div class="stat-grid" style="grid-template-columns:1fr 1fr">'+
+      '<div class="stat"><b>'+r.qadaWeek+'</b><span>قضيت من الفائتة الأسبوع ده</span></div>'+
+      '<div class="stat"><b>'+r.qadaRem+'</b><span>المتبقي من قضاء الفائتة</span></div>'+
+    '</div><div class="btnrow"><button class="btn ghost small" type="button" '+
+    'data-goto="qada">صفحة قضاء الصلوات الفائتة</button></div></section>'+
+  '<section class="card"><h2>العادات</h2>'+
+    (habitRows||'<p class="note">ما عندكش عادات مسجلة لسه.</p>')+
+    '<h3 style="margin-top:18px">التحديات الشغالة</h3>'+chRows+
+    '<div class="btnrow"><button class="btn ghost small" type="button" '+
+    'data-goto="challenges">صفحة التحديات</button>'+
+    '<button class="btn ghost small" type="button" data-goto="library">'+
+    "الكتب والدورات — شغال في "+r.library.inProg+" وخلّصت "+
+    r.library.done+"</button></div></section>"+
+  '<section class="card"><h2>المصروفات</h2>'+
+    '<div class="stat-grid" style="grid-template-columns:1fr 1fr">'+
+      '<div class="stat"><b>'+money(r.expWeek)+
+        '</b><span>مصروفات مسجلة بتاريخ في الأسبوع ده</span></div>'+
+      '<div class="stat"><b>'+money(r.monthSum)+
+        '</b><span>إجمالي بنود '+esc(r.monthLabel)+"</span></div>"+
+    "</div>"+
+    (expRows?"<h3 style=\"margin-top:16px\">أسبوعك حسب النوع</h3>"+expRows:
+      '<p class="note" style="margin-top:12px">بنود المصروفات الجديدة بتتسجل '+
+      "بتاريخها، فهتظهر هنا في أسبوعها. البنود القديمة من غير تاريخ "+
+      "بتتحسب في إجمالي الشهر بس.</p>")+
+    '<div class="btnrow"><button class="btn ghost small" type="button" '+
+    'data-goto="expenses">صفحة المصروفات</button></div></section>'+
+  '<section class="card"><h2>وقتك ومفكرتك</h2>'+
+    '<p class="lede">سجلت من وقتك الأسبوع ده <b>'+fmtMins(r.timeSum)+
+    "</b>، وكتبت في مفكرتك <b>"+r.journalDays+" من ٧ أيام</b>.</p>"+
+    timeBarRows(r.timeTotals)+
+    '<div class="btnrow"><button class="btn ghost small" type="button" '+
+    'data-goto="timelog">مراقبة الوقت</button>'+
+    '<button class="btn ghost small" type="button" data-goto="journal">'+
+    "مفكرتي</button></div></section>"+
+  '<section class="card"><h2>حاسب نفسك</h2>'+
+    areaIn("report:"+r.startK+":good","إيه اللي أحسنت فيه الأسبوع ده؟","")+
+    areaIn("report:"+r.startK+":short","إيه اللي قصّرت فيه؟","")+
+    areaIn("report:"+r.startK+":next","خطوة واحدة للأسبوع الجاي","")+
+    '<div class="btnrow"><button class="btn" type="button" id="report-copy">'+
+    "نسخ ملخص الأسبوع</button></div>"+
+    '<p class="note">للطباعة أو PDF: افتح التقرير واطبعه من قائمة المتصفح '+
+    "(⋮ ← طباعة / حفظ كـ PDF).</p></section>";
+}
+function reportCopyText(){
+  var r=reportData();
+  var lines=[
+    "محاسبة النفس الأسبوعية — «خطوة كل يوم»",
+    "من "+dateText(r.start.y,r.start.m,r.start.d)+" إلى "+
+      dateText(r.end.y,r.end.m,r.end.d),
+    "الإنجاز العام: "+r.score+"٪",
+    "الصلوات: "+r.prayers+" من ٣٥",
+    "أذكار الصباح والمساء: "+r.adhkar+" من ١٤",
+    "ورد القرآن: "+r.wird+" من ٧ أيام",
+    "العادات: "+r.habits+" مرة",
+    "قضاء الفائتة: قضيت "+r.qadaWeek+" الأسبوع ده، والمتبقي "+r.qadaRem,
+    "مصروفات الأسبوع المسجلة: "+money(r.expWeek)+
+      " — إجمالي "+r.monthLabel+": "+money(r.monthSum),
+    "الوقت المسجل: "+fmtMins(r.timeSum),
+    "أيام كتبت فيها في مفكرتي: "+r.journalDays+" من ٧"
+  ];
+  var good=fld("report:"+r.startK+":good"),
+      short=fld("report:"+r.startK+":short"),
+      next=fld("report:"+r.startK+":next");
+  if(good)lines.push("أحسنت في: "+good);
+  if(short)lines.push("قصّرت في: "+short);
+  if(next)lines.push("خطوة الأسبوع الجاي: "+next);
+  return lines.join("\n");
+}
+
+/* ---------- بطاقة «محاسبة النفس وتطويرك» في صفحة اليوم ---------- */
+function growthHubHTML(){
+  ensureGrowth();
+  var s=qadaSums();
+  var active=allChallenges().filter(function(ch){
+    var pr=challengeProgress(ch);return pr.started&&!pr.complete});
+  var chToday=active.filter(function(ch){
+    return challengeProgress(ch).today}).length;
+  var lib=libraryStats();
+  var firstLib=null;
+  state.library.forEach(function(b){
+    if(!firstLib&&(parseFloat(b.total)||0)>(parseFloat(b.current)||0))
+      firstLib=b;
+  });
+  var libPct=firstLib&&parseFloat(firstLib.total)?
+    Math.round((parseFloat(firstLib.current)||0)/parseFloat(firstLib.total)*100):0;
+  var cards=[
+    ["qada","قضاء الصلوات الفائتة",
+      s.total?("المتبقي "+s.rem+" صلاة — قضيت النهاردة "+s.today):
+        "قدّر اللي فاتك وتابع قضاءه صلاة صلاة"],
+    ["challenges","التحديات",
+      active.length?(active.length+" تحدي شغال — خلّصت "+chToday+
+        " منهم النهاردة"):"تحديات جاهزة تشجعك على الاستمرار"],
+    ["library","الكتب والدورات",
+      firstLib?("«"+firstLib.title+"» — وصلت "+libPct+"٪"):
+        "تابع قراءتك ودوراتك بنسبة إنجاز"],
+    ["journal","مفكرتي",
+      journalHas(todayKey())?"كتبت يومية النهاردة ✓":
+        "اكتب يومياتك وأفكارك بتاريخ كل يوم"],
+    ["timelog","مراقبة الوقت",
+      timelogTotal(todayKey())?("سجلت النهاردة "+
+        fmtMins(timelogTotal(todayKey()))):
+        "اعرف يومك بيروح في إيه بتسجيل سريع"],
+    ["report","محاسبة النفس الأسبوعية",
+      "إنجاز آخر ٧ أيام: "+reportData().score+
+        "٪ — صلاة وأذكار وعادات ومصروفات"]
+  ];
+  return '<section class="card no-print"><h2>محاسبة النفس وتطويرك</h2>'+
+    '<p class="lede">علاقتك بربنا وتطوير نفسك وتنظيم حياتك، كل ده في مكان واحد.</p>'+
+    '<div class="hub-grid">'+cards.map(function(c){
+      return '<button type="button" class="hub-card" data-goto="'+c[0]+'">'+
+        "<b>"+c[1]+"</b><span>"+esc(c[2])+"</span></button>";
+    }).join("")+"</div></section>";
+}
+
+/* ---------- ربط صفحات محاسبة النفس وتطويرك ---------- */
+function bindGrowth(app){
+  function onAll(sel,fn){
+    app.querySelectorAll(sel).forEach(function(el){
+      el.addEventListener("click",function(){fn(el)})});
+  }
+  /* قضاء الصلوات */
+  onAll("[data-qada-sel]",function(el){
+    var n=el.getAttribute("data-qada-sel");
+    qadaSel[n]=!qadaSel[n];renderKeepScroll();
+  });
+  onAll("[data-qada-inc]",function(el){qadaStep(el.getAttribute("data-qada-inc"),1)});
+  onAll("[data-qada-inc5]",function(el){qadaStep(el.getAttribute("data-qada-inc5"),5)});
+  onAll("[data-qada-dec]",function(el){qadaStep(el.getAttribute("data-qada-dec"),-1)});
+  function qadaStep(name,delta){
+    var q=qadaState(),total=qadaNum(q.total,name);
+    if(!total&&delta>0){
+      toast("لسه ما قدّرتش صلوات "+name+" الفائتة — قدّرها من تحت الأول");
+      return;
+    }
+    var done=Math.max(0,Math.min(total,qadaNum(q.done,name)+delta));
+    var real=done-qadaNum(q.done,name);
+    q.done[name]=done;
+    var tk=todayKey();
+    q.log[tk]=Math.max(0,qadaNum(q.log,tk)+real);
+    saveState();renderKeepScroll();
+    if(real>0)toast("تقبل الله — المتبقي من "+name+": "+qadaRemaining(name));
+  }
+  onAll("[data-qada-apply]",function(el){
+    var kind=el.getAttribute("data-qada-apply"),q=qadaState();
+    if(kind==="period")qadaAddEstimate(qadaPeriodDays());
+    else if(kind==="approx")qadaAddEstimate(qadaApproxDays());
+    else{
+      var added=0;
+      app.querySelectorAll("[data-qada-direct]").forEach(function(inp){
+        var n=inp.getAttribute("data-qada-direct");
+        var v=parseInt(inp.value,10);
+        if(v>0){q.total[n]=qadaNum(q.total,n)+v;added+=v}
+      });
+      if(!added){toast("اكتب عدد واحد على الأقل");return}
+      saveState();renderKeepScroll();
+      toast("اتضاف "+added+" صلاة للمتبقي ✓");
+    }
+  });
+  onAll("[data-qada-reset]",function(el){
+    armConfirm(el,"متأكد؟ اضغط تاني للتصفير",function(){
+      state.qada={total:{},done:{},log:{},dailyTarget:qadaState().dailyTarget};
+      saveState();renderKeepScroll();toast("اتصفّر تقدير القضاء ومتابعته");
+    });
+  });
+  var qt=document.getElementById("qada-target");
+  if(qt)qt.addEventListener("change",function(){
+    qadaState().dailyTarget=Math.max(0,parseInt(qt.value,10)||0);
+    saveState();renderKeepScroll();
+  });
+  ["qada:from","qada:to","qada:years","qada:months","qada:days"]
+    .forEach(function(k){
+      var inp=app.querySelector('[data-field="'+k+'"]');
+      if(inp)inp.addEventListener("change",function(){renderKeepScroll()});
+    });
+  /* التحديات */
+  onAll("[data-ch-start]",function(el){
+    var id=el.getAttribute("data-ch-start");
+    ensureGrowth();
+    state.challenges[id]={start:todayKey(),days:{}};
+    saveState();renderKeepScroll();
+    toast("بدأ التحدي من النهاردة — بالتوفيق ✓");
+  });
+  onAll("[data-ch-mark]",function(el){
+    var id=el.getAttribute("data-ch-mark"),e=challengeEntry(id);
+    if(!e)return;
+    var tk=todayKey();
+    if(e.days[tk])delete e.days[tk];else e.days[tk]=true;
+    saveState();renderKeepScroll();
+    if(e.days[tk])toast("علّمنا النهاردة في التحدي ✓ كمّل كده");
+  });
+  onAll("[data-ch-reset]",function(el){
+    armConfirm(el,"متأكد؟ اضغط تاني",function(){
+      delete state.challenges[el.getAttribute("data-ch-reset")];
+      saveState();renderKeepScroll();toast("انتهى التحدي واتصفّر تقدمه");
+    });
+  });
+  onAll("[data-ch-del]",function(el){
+    armConfirm(el,"متأكد؟ اضغط تاني للحذف",function(){
+      var id=el.getAttribute("data-ch-del");
+      state.customChallenges=state.customChallenges.filter(function(c){
+        return c.id!==id});
+      delete state.challenges[id];
+      saveState();renderKeepScroll();toast("اتحذف التحدي");
+    });
+  });
+  onAll("[data-ch-today]",function(){
+    var t=todayParts();
+    sel={y:t.y,m:t.m,d:t.d};goto("day");
+  });
+  var chAdd=document.getElementById("ch-add");
+  if(chAdd)chAdd.addEventListener("click",function(){
+    var title=document.getElementById("ch-new-title").value.trim();
+    var target=parseInt(document.getElementById("ch-new-target").value,10);
+    if(!title){toast("اكتب اسم التحدي الأول");return}
+    if(!(target>=1)){toast("اكتب عدد أيام صحيح");return}
+    ensureGrowth();
+    state.customChallenges.push({
+      id:"custom-"+Date.now(),title:title,target:target});
+    saveState();renderKeepScroll();toast("اتضاف التحدي ✓ ابدأه من بطاقته");
+  });
+  /* الكتب والدورات */
+  var libAdd=document.getElementById("lib-add");
+  if(libAdd)libAdd.addEventListener("click",function(){
+    var title=document.getElementById("lib-new-title").value.trim();
+    var total=parseInt(document.getElementById("lib-new-total").value,10);
+    if(!title){toast("اكتب اسم الكتاب أو الدورة الأول");return}
+    if(!(total>=1)){toast("اكتب الإجمالي: عدد الصفحات أو الدروس");return}
+    ensureGrowth();
+    state.library.push({title:title,
+      kind:document.getElementById("lib-new-kind").value,
+      total:total,current:0,
+      unit:document.getElementById("lib-new-unit").value,note:""});
+    saveState();renderKeepScroll();toast("اتضاف «"+title+"» ✓");
+  });
+  app.querySelectorAll("[data-lib]").forEach(function(el){
+    el.addEventListener("input",function(){
+      var p=el.getAttribute("data-lib").split(":"),i=+p[0];
+      ensureGrowth();
+      if(!state.library[i])return;
+      state.library[i][p[1]]=(p[1]==="current"||p[1]==="total")?
+        (parseFloat(el.value)||0):el.value;
+      var b=state.library[i],total=parseFloat(b.total)||0,
+          cur=parseFloat(b.current)||0;
+      var pct=total>0?Math.min(100,Math.round(cur/total*100)):0;
+      var bar=document.getElementById("lib-bar-"+i),
+          pctEl=document.getElementById("lib-pct-"+i);
+      if(bar)bar.style.width=pct+"%";
+      if(pctEl)pctEl.textContent=pct+"٪";
+      saveStateSoon();
+    });
+    el.addEventListener("change",function(){renderKeepScroll()});
+  });
+  onAll("[data-lib-step]",function(el){
+    var p=el.getAttribute("data-lib-step").split(":"),i=+p[0],d=+p[1];
+    ensureGrowth();
+    var b=state.library[i];if(!b)return;
+    var total=parseFloat(b.total)||0;
+    b.current=Math.max(0,Math.min(total||1e9,(parseFloat(b.current)||0)+d));
+    saveState();renderKeepScroll();
+    if(total&&b.current>=total)toast("خلّصت «"+b.title+"» ✓ ما شاء الله");
+  });
+  onAll("[data-lib-finish]",function(el){
+    var i=+el.getAttribute("data-lib-finish");
+    ensureGrowth();
+    var b=state.library[i];if(!b)return;
+    b.current=parseFloat(b.total)||0;
+    saveState();renderKeepScroll();
+    toast("خلّصت «"+b.title+"» ✓ ما شاء الله");
+  });
+  onAll("[data-lib-del]",function(el){
+    armConfirm(el,"متأكد؟",function(){
+      state.library.splice(+el.getAttribute("data-lib-del"),1);
+      saveState();renderKeepScroll();toast("اتحذف من قائمتك");
+    });
+  });
+  /* مفكرتي */
+  onAll("[data-journal-step]",function(el){
+    if(!journalSel)journalSel=todayParts();
+    journalSel=addDays(journalSel.y,journalSel.m,journalSel.d,
+      +el.getAttribute("data-journal-step"));
+    render();
+  });
+  onAll("[data-journal-today]",function(){
+    journalSel=todayParts();render();
+  });
+  var jp=document.getElementById("journal-pick");
+  if(jp)jp.addEventListener("change",function(){
+    if(!jp.value)return;
+    journalSel=parseKey(jp.value);render();
+  });
+  onAll("[data-journal-open]",function(el){
+    journalSel=parseKey(el.getAttribute("data-journal-open"));
+    render();window.scrollTo({top:0,behavior:"smooth"});
+  });
+  onAll("[data-journal-mood]",function(el){
+    if(!journalSel)journalSel=todayParts();
+    var e=journalEntry(keyOfParts(journalSel)),mo=el.getAttribute("data-journal-mood");
+    e.mood=(e.mood===mo)?"":mo;
+    saveState();renderKeepScroll();
+  });
+  app.querySelectorAll("[data-journal-field]").forEach(function(el){
+    el.addEventListener("input",function(){
+      if(!journalSel)journalSel=todayParts();
+      var e=journalEntry(keyOfParts(journalSel));
+      e[el.getAttribute("data-journal-field")]=el.value;
+      var wc=document.getElementById("journal-words");
+      if(wc){
+        var txt=String(e.text||"").trim();
+        wc.textContent=txt?txt.split(/\s+/).length:0;
+      }
+      saveStateSoon();
+    });
+  });
+  onAll("[data-journal-del]",function(el){
+    armConfirm(el,"متأكد؟ اضغط تاني للحذف",function(){
+      if(!journalSel)journalSel=todayParts();
+      delete state.journal[keyOfParts(journalSel)];
+      saveState();renderKeepScroll();toast("اتحذفت يومية اليوم ده");
+    });
+  });
+  /* مراقبة الوقت */
+  onAll("[data-time-step]",function(el){
+    if(!timeSel)timeSel=todayParts();
+    timeSel=addDays(timeSel.y,timeSel.m,timeSel.d,
+      +el.getAttribute("data-time-step"));
+    render();
+  });
+  onAll("[data-time-today]",function(){timeSel=todayParts();render()});
+  var tp=document.getElementById("time-pick");
+  if(tp)tp.addEventListener("change",function(){
+    if(!tp.value)return;
+    timeSel=parseKey(tp.value);render();
+  });
+  onAll("[data-time-cat]",function(el){
+    timeCatSel=el.getAttribute("data-time-cat");renderKeepScroll();
+  });
+  onAll("[data-time-add]",function(el){
+    if(!timeSel)timeSel=todayParts();
+    var mins=+el.getAttribute("data-time-add");
+    timeAdd(keyOfParts(timeSel),timeCatSel,mins);
+    renderKeepScroll();
+    toast("اتسجل "+fmtMins(mins)+" — "+timeCatSel+" ✓");
+  });
+  var tcAdd=document.getElementById("time-custom-add");
+  if(tcAdd)tcAdd.addEventListener("click",function(){
+    var mins=parseInt(document.getElementById("time-custom").value,10);
+    if(!(mins>=1)){toast("اكتب عدد الدقائق الأول");return}
+    if(!timeSel)timeSel=todayParts();
+    timeAdd(keyOfParts(timeSel),timeCatSel,mins);
+    renderKeepScroll();
+    toast("اتسجل "+fmtMins(mins)+" — "+timeCatSel+" ✓");
+  });
+  onAll("[data-time-adj]",function(el){
+    if(!timeSel)timeSel=todayParts();
+    timeAdd(keyOfParts(timeSel),el.getAttribute("data-time-adj"),
+      +el.getAttribute("data-delta"));
+    renderKeepScroll();
+  });
+  onAll("[data-time-clear]",function(el){
+    if(!timeSel)timeSel=todayParts();
+    var d=timelogDay(keyOfParts(timeSel));
+    delete d[el.getAttribute("data-time-clear")];
+    saveState();renderKeepScroll();
+  });
+  var tStart=document.getElementById("timer-start");
+  if(tStart)tStart.addEventListener("click",function(){
+    ensureGrowth();
+    if(state.timer){toast("المؤقّت شغال أصلًا على "+state.timer.cat);return}
+    state.timer={cat:timeCatSel,startedAt:Date.now(),date:todayKey()};
+    saveState();renderKeepScroll();
+    toast("بدأ مؤقّت «"+timeCatSel+"»");
+  });
+  var tStop=document.getElementById("timer-stop");
+  if(tStop)tStop.addEventListener("click",function(){
+    ensureGrowth();
+    if(!state.timer)return;
+    var mins=Math.max(1,Math.round((Date.now()-state.timer.startedAt)/60000));
+    timeAdd(state.timer.date||todayKey(),state.timer.cat,mins);
+    var cat=state.timer.cat;
+    state.timer=null;saveState();renderKeepScroll();
+    toast("اتسجل "+fmtMins(mins)+" — "+cat+" ✓");
+  });
+  /* التقرير الأسبوعي */
+  onAll("[data-report-step]",function(el){
+    reportOffset=Math.max(0,reportOffset+
+      (+el.getAttribute("data-report-step")));
+    render();
+  });
+  var rc=document.getElementById("report-copy");
+  if(rc)rc.addEventListener("click",function(){
+    var text=reportCopyText();
+    function done(){toast("اتنسخ ملخص الأسبوع ✓ الصقه في أي مكان")}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){
+        copyFallback(text);done();
+      });
+    }else{copyFallback(text);done()}
+  });
+}
+function copyFallback(text){
+  var ta=document.createElement("textarea");
+  ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")}catch(e){}
+  ta.remove();
+}
+/* مؤقّت مراقبة الوقت بيعدّ وانت فاتح الصفحة */
+setInterval(function(){
+  var el=document.getElementById("timer-elapsed");
+  if(el&&state.timer)el.textContent=timerElapsedText();
+},1000);
+
+/* ---------- سماع الآية والكلمة والتسميع الذاتي ----------
+   صوت الآية بصوت قارئ من EveryAyah (مجاني)، وصوت الكلمة لوحدها
+   من شبكة Quran.com لملفات الكلمة بكلمة (مجاني برضه). الصوت بيتحمّل
+   من النت أول مرة تسمعه. التسميع هنا ذاتي: الآيات بتتخفى وانت
+   تسمّع من حفظك وبعدين تكشف وتقارن، وتقدر تسجّل صوتك وتسمعه. */
+var RECITERS=[
+ ["Alafasy_128kbps","مشاري راشد العفاسي"],
+ ["Husary_128kbps","محمود خليل الحصري"],
+ ["Minshawy_Murattal_128kbps","محمد صديق المنشاوي"],
+ ["Abdul_Basit_Murattal_192kbps","عبد الباسط عبد الصمد"]
+];
+var mushafMode="read";       /* read | words | tasmee */
+var tasmeeFrom=1,tasmeeTo=5,tasmeeRevealed={};
+var ayahAudio=null,audioKind="",audioPlaying=null;
+var recStream=null,mediaRecorder=null,recChunks=[],recUrl="",recording=false;
+function pad3(n){return ("00"+n).slice(-3)}
+function reciterFolder(){
+  var m=mushafState();
+  for(var i=0;i<RECITERS.length;i++)
+    if(RECITERS[i][0]===m.reciter)return m.reciter;
+  return RECITERS[0][0];
+}
+function ayahAudioUrl(s,a){
+  return "https://everyayah.com/data/"+reciterFolder()+"/"+
+    pad3(s)+pad3(a)+".mp3";
+}
+function wordAudioUrl(s,a,w){
+  return "https://audio.qurancdn.com/wbw/"+pad3(s)+"_"+pad3(a)+"_"+
+    pad3(w)+".mp3";
+}
+function ensureAudio(){
+  if(ayahAudio)return ayahAudio;
+  ayahAudio=new Audio();
+  ayahAudio.preload="auto";
+  ayahAudio.addEventListener("ended",function(){
+    if(audioKind==="word"){audioKind="";clearWordHighlight();return}
+    if(!audioPlaying)return;
+    if(audioPlaying.repeatLeft>1){
+      audioPlaying.repeatLeft--;
+      ayahAudio.currentTime=0;
+      ayahAudio.play().catch(function(){});
+      updateAudioStatus();
+      return;
+    }
+    if(audioPlaying.continuous&&
+       audioPlaying.a<SURAHS[audioPlaying.s-1][1]){
+      playAyah(audioPlaying.s,audioPlaying.a+1,true);
+      return;
+    }
+    var was=audioPlaying;
+    audioPlaying=null;audioKind="";
+    clearPlayingHighlight();
+    setAudioStatus("خلصت الآية "+was.a+" من سورة "+SURAHS[was.s-1][0]+
+      " — اضغط «اسمع الآية» أو اختار آية تانية.");
+  });
+  ayahAudio.addEventListener("error",function(){
+    if(audioKind==="word"&&audioPlaying){
+      var s=audioPlaying.s,a=audioPlaying.a;
+      audioKind="";clearWordHighlight();
+      toast("ما لقيناش صوت الكلمة دي لوحدها، هنسمعك الآية كلها");
+      playAyah(s,a,false);
+      return;
+    }
+    audioPlaying=null;audioKind="";
+    clearPlayingHighlight();
+    setAudioStatus("ما قدرناش نشغّل الصوت — الصوت بيحتاج نت أول مرة، "+
+      "اتأكد من الاتصال وجرّب تاني.");
+    toast("ما قدرناش نشغّل الصوت، اتأكد من النت وجرّب تاني");
+  });
+  return ayahAudio;
+}
+function setAudioStatus(txt){
+  var el=document.getElementById("audio-status");
+  if(el)el.textContent=txt;
+}
+function clearPlayingHighlight(){
+  document.querySelectorAll(".ayah.playing").forEach(function(x){
+    x.classList.remove("playing")});
+}
+function clearWordHighlight(){
+  document.querySelectorAll(".word.word-playing").forEach(function(x){
+    x.classList.remove("word-playing")});
+}
+function markAyahSilent(s,a){
+  var m=mushafState();
+  var prevIdx=m.s?ayahIdx(m.s,m.a):0,newIdx=ayahIdx(s,a);
+  m.s=s;m.a=a;
+  if(newIdx>prevIdx&&newIdx-prevIdx<=15)setFurthest(s,a);
+  saveStateSoon();
+  document.querySelectorAll(".ayah.current").forEach(function(x){
+    x.classList.remove("current")});
+  var cur=document.getElementById("ayah-"+a);
+  if(cur&&mushafSurah===s)cur.classList.add("current");
+  var meta=document.getElementById("mushaf-pos-meta");
+  if(meta&&mushafSurah===s)meta.textContent="الآية "+a+" من سورة "+
+    SURAHS[s-1][0]+" — الجزء "+juzOf(s,a)+
+    ". اضغط أي آية عشان تحفظ موضعك عندها.";
+}
+function updateAudioStatus(){
+  if(!audioPlaying)return;
+  var m=mushafState();
+  setAudioStatus("بتسمع الآية "+audioPlaying.a+" من سورة "+
+    SURAHS[audioPlaying.s-1][0]+
+    (audioPlaying.repeatLeft>1?
+      " — باقي "+audioPlaying.repeatLeft+" مرات تكرار":"")+
+    (m.continuous?" — التشغيل المتتابع شغال":"")+".");
+}
+function playAyah(s,a,keepContinuous){
+  var m=mushafState(),audio=ensureAudio();
+  audioKind="ayah";
+  audioPlaying={s:s,a:a,
+    repeatLeft:keepContinuous?1:(m.repeat||1),
+    continuous:!!m.continuous};
+  clearWordHighlight();
+  clearPlayingHighlight();
+  markAyahSilent(s,a);
+  var el=document.getElementById("ayah-"+a);
+  if(el&&mushafSurah===s){
+    el.classList.add("playing");
+    if(keepContinuous)el.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  audio.src=ayahAudioUrl(s,a);
+  updateAudioStatus();
+  var pr=audio.play();
+  if(pr&&pr.catch)pr.catch(function(){
+    setAudioStatus("اضغط «اسمع الآية» تاني عشان يبدأ الصوت.");
+  });
+}
+function playWord(s,a,w,wordEl){
+  var audio=ensureAudio();
+  audioKind="word";
+  audioPlaying={s:s,a:a,repeatLeft:1,continuous:false};
+  clearPlayingHighlight();
+  clearWordHighlight();
+  markAyahSilent(s,a);
+  if(wordEl)wordEl.classList.add("word-playing");
+  setAudioStatus("بتسمع الكلمة لوحدها من الآية "+a+" — سورة "+
+    SURAHS[s-1][0]+". اضغط أي كلمة تانية تسمعها.");
+  audio.src=wordAudioUrl(s,a,w);
+  var pr=audio.play();
+  if(pr&&pr.catch)pr.catch(function(){
+    setAudioStatus("اضغط الكلمة تاني عشان يبدأ الصوت.");
+  });
+}
+function stopAyahAudio(){
+  if(ayahAudio){try{ayahAudio.pause()}catch(e){}}
+  audioPlaying=null;audioKind="";
+  clearPlayingHighlight();clearWordHighlight();
+}
+function mushafControlsHTML(s){
+  var m=mushafState();
+  var modes=[["read","قراءة"],["words","سماع الكلمة"],["tasmee","تسميع ذاتي"]]
+    .map(function(md){
+      return '<button type="button" class="tog" data-mushaf-mode="'+md[0]+
+        '" aria-pressed="'+(mushafMode===md[0])+'">'+md[1]+"</button>";
+    }).join("");
+  var recOptions=RECITERS.map(function(r){
+    return '<option value="'+r[0]+'"'+
+      (r[0]===reciterFolder()?" selected":"")+">"+r[1]+"</option>";
+  }).join("");
+  var repOptions=[1,3,5].map(function(n){
+    return '<option value="'+n+'"'+((m.repeat||1)===n?" selected":"")+">"+
+      (n===1?"من غير تكرار":"تكرار "+n+" مرات")+"</option>";
+  }).join("");
+  var html='<div class="mushaf-audio"><h3>اسمع وسمّع</h3>'+
+    '<div class="togs">'+modes+"</div>"+
+    '<div class="audio-row">'+
+      '<select id="reciter-select" aria-label="اختر القارئ">'+recOptions+"</select>"+
+      '<select id="audio-repeat" aria-label="تكرار الآية" style="flex:0 1 150px">'+
+        repOptions+"</select>"+
+    "</div>"+
+    '<div class="audio-row">'+
+      '<button class="btn small" type="button" data-audio-play="1">'+
+        "▶ اسمع الآية "+m.a+"</button>"+
+      '<button class="btn ghost small" type="button" data-audio-continuous="1" '+
+        'aria-pressed="'+!!m.continuous+'">تشغيل متتابع</button>'+
+      '<button class="btn ghost small" type="button" data-audio-stop="1">'+
+        "⏹ إيقاف</button>"+
+    "</div>"+
+    '<p class="audio-status" id="audio-status">'+
+      (mushafMode==="words"?
+        "اضغط أي كلمة في الآيات تحت عشان تسمع نطقها لوحدها.":
+       mushafMode==="tasmee"?
+        "سمّع من حفظك، وبعدين اكشف آية آية وقارن بنفسك.":
+        "اضغط أي آية عشان تختارها، وبعدين «اسمع الآية» بصوت القارئ. "+
+        "الصوت بيتحمّل من النت أول مرة.")+"</p>";
+  if(mushafMode==="tasmee"){
+    var total=SURAHS[s-1][1];
+    html+='<hr class="sep"><h3>التسميع الذاتي</h3>'+
+      '<p class="audio-status" style="margin-top:0">اختر الآيات اللي هتسمّعها '+
+      "وهتتخفى عنك. سمّع من حفظك بصوت عالي، وبعدين اكشف وقارن. "+
+      "تقدر كمان تسجّل صوتك وتسمعه، وتسمع الآية بصوت القارئ للمقارنة.</p>"+
+      '<div class="tasmee-range">'+
+        '<label>من آية <input type="number" inputmode="numeric" id="tasmee-from" '+
+          'min="1" max="'+total+'" value="'+tasmeeFrom+'"></label>'+
+        '<label>إلى آية <input type="number" inputmode="numeric" id="tasmee-to" '+
+          'min="1" max="'+total+'" value="'+tasmeeTo+'"></label>'+
+      "</div>"+
+      '<div class="audio-row">'+
+        '<button class="btn small" type="button" data-tasmee-reveal-next="1">'+
+          "اكشف الآية اللي بعدها</button>"+
+        '<button class="btn ghost small" type="button" data-tasmee-reveal-all="1">'+
+          "اكشف الكل</button>"+
+        '<button class="btn ghost small" type="button" data-tasmee-hide="1">'+
+          "اخفي من جديد</button>"+
+      "</div>"+
+      '<div class="audio-row">'+
+        (recording?
+          '<button class="btn small" type="button" id="rec-stop">'+
+            "⏹ وقف التسجيل</button>":
+          '<button class="btn dark small" type="button" id="rec-start">'+
+            "🎙 سجّل تسميعك</button>")+
+      "</div>"+
+      '<p class="audio-status" id="rec-status">'+
+        (recording?"بيتسجل دلوقتي… سمّع براحتك واضغط «وقف التسجيل» لما تخلص.":
+         recUrl?"سجّلت تسميعك — اسمعه من تحت وقارن بالمصحف. "+
+           "التسجيل لسماعه دلوقتي بس ومش بيتحفظ.":
+         "التسجيل بيشتغل بإذن الميكروفون، وبيفضل على جهازك لسماعه دلوقتي بس ومش بيتحفظ ولا بيتبعت لأي جهة.")+"</p>"+
+      '<audio class="rec-player'+(recUrl?" show":"")+'" id="rec-player" controls '+
+        (recUrl?'src="'+recUrl+'"':"")+' aria-label="تسجيل تسميعك"></audio>';
+  }
+  return html+"</div>";
+}
+function bindMushafAudio(app){
+  var s=mushafSurah;
+  if(!s)return;
+  function onAll(sel,fn){
+    app.querySelectorAll(sel).forEach(function(el){
+      el.addEventListener("click",function(ev){fn(el,ev)})});
+  }
+  onAll("[data-mushaf-mode]",function(el){
+    mushafMode=el.getAttribute("data-mushaf-mode");
+    if(mushafMode==="tasmee"){
+      var m=mushafState(),total=SURAHS[s-1][1];
+      tasmeeFrom=Math.max(1,Math.min(total,m.a||1));
+      tasmeeTo=Math.min(total,tasmeeFrom+4);
+      tasmeeRevealed={};
+    }
+    renderKeepScroll();
+  });
+  var recSel=document.getElementById("reciter-select");
+  if(recSel)recSel.addEventListener("change",function(){
+    mushafState().reciter=recSel.value;saveState();
+    toast("القارئ بقى: "+recSel.options[recSel.selectedIndex].text);
+  });
+  var repSel=document.getElementById("audio-repeat");
+  if(repSel)repSel.addEventListener("change",function(){
+    mushafState().repeat=+repSel.value;saveState();
+  });
+  onAll("[data-audio-play]",function(){
+    playAyah(s,mushafState().a||1,false);
+  });
+  onAll("[data-audio-continuous]",function(el){
+    var m=mushafState();
+    m.continuous=!m.continuous;saveState();
+    el.setAttribute("aria-pressed",!!m.continuous);
+    toast(m.continuous?"التشغيل المتتابع شغال — هيكمل للآية اللي بعدها":
+      "التشغيل المتتابع وقف");
+    if(audioPlaying)audioPlaying.continuous=!!m.continuous;
+  });
+  onAll("[data-audio-stop]",function(){
+    stopAyahAudio();
+    setAudioStatus("وقف الصوت. اضغط «اسمع الآية» لما تحب تكمل.");
+  });
+  onAll(".mushaf-text .word",function(el,ev){
+    ev.stopPropagation();
+    playWord(s,+el.getAttribute("data-word-ayah"),
+      +el.getAttribute("data-word-idx"),el);
+  });
+  app.querySelectorAll(".mushaf-text .word").forEach(function(el){
+    el.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){
+        ev.preventDefault();ev.stopPropagation();
+        playWord(s,+el.getAttribute("data-word-ayah"),
+          +el.getAttribute("data-word-idx"),el);
+      }
+    });
+  });
+  /* التسميع الذاتي */
+  var tf=document.getElementById("tasmee-from"),
+      tt=document.getElementById("tasmee-to");
+  function rangeChanged(){
+    var total=SURAHS[s-1][1];
+    tasmeeFrom=Math.max(1,Math.min(total,parseInt(tf.value,10)||1));
+    tasmeeTo=Math.max(tasmeeFrom,Math.min(total,parseInt(tt.value,10)||tasmeeFrom));
+    tasmeeRevealed={};
+    renderKeepScroll();
+  }
+  if(tf)tf.addEventListener("change",rangeChanged);
+  if(tt)tt.addEventListener("change",rangeChanged);
+  onAll("[data-tasmee-reveal-next]",function(){
+    for(var a=tasmeeFrom;a<=tasmeeTo;a++){
+      if(!tasmeeRevealed[a]){
+        tasmeeRevealed[a]=true;markAyahSilent(s,a);
+        renderKeepScroll();
+        toast("اتكشفت الآية "+a+" — قارنها بتسميعك");
+        return;
+      }
+    }
+    toast("كشفت كل الآيات المختارة ✓");
+  });
+  onAll("[data-tasmee-reveal-all]",function(){
+    for(var a=tasmeeFrom;a<=tasmeeTo;a++)tasmeeRevealed[a]=true;
+    renderKeepScroll();
+  });
+  onAll("[data-tasmee-hide]",function(){
+    tasmeeRevealed={};renderKeepScroll();
+    toast("اتخفت الآيات من جديد — سمّع من حفظك");
+  });
+  var recStart=document.getElementById("rec-start");
+  if(recStart)recStart.addEventListener("click",startRecording);
+  var recStop=document.getElementById("rec-stop");
+  if(recStop)recStop.addEventListener("click",stopRecording);
+  /* لو الصوت شغال والصفحة اترسمت من جديد، رجّع التظليل */
+  if(audioPlaying&&audioKind==="ayah"&&audioPlaying.s===s){
+    var el=document.getElementById("ayah-"+audioPlaying.a);
+    if(el)el.classList.add("playing");
+    updateAudioStatus();
+  }
+}
+function setRecStatus(txt){
+  var el=document.getElementById("rec-status");
+  if(el)el.textContent=txt;
+}
+function startRecording(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||
+     typeof MediaRecorder==="undefined"){
+    setRecStatus("المتصفح ده ما بيدعمش التسجيل — جرّب من كروم على أندرويد، "+
+      "أو سمّع بصوت عالي واكشف وقارن من غير تسجيل.");
+    toast("التسجيل مش مدعوم في المتصفح ده");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream=stream;recChunks=[];
+    try{mediaRecorder=new MediaRecorder(stream)}
+    catch(e){
+      stream.getTracks().forEach(function(t){t.stop()});
+      setRecStatus("ما قدرناش نبدأ التسجيل على الجهاز ده.");
+      return;
+    }
+    mediaRecorder.addEventListener("dataavailable",function(ev){
+      if(ev.data&&ev.data.size)recChunks.push(ev.data);
+    });
+    mediaRecorder.addEventListener("stop",function(){
+      recording=false;
+      if(recStream){
+        recStream.getTracks().forEach(function(t){t.stop()});
+        recStream=null;
+      }
+      var blob=new Blob(recChunks,
+        {type:mediaRecorder.mimeType||"audio/webm"});
+      if(recUrl)URL.revokeObjectURL(recUrl);
+      recUrl=URL.createObjectURL(blob);
+      renderKeepScroll();
+      toast("خلص التسجيل — اسمع تسميعك وقارن ✓");
+    });
+    mediaRecorder.start();
+    recording=true;
+    renderKeepScroll();
+  }).catch(function(){
+    setRecStatus("ما قدرناش نوصل للميكروفون — وافق على إذن الميكروفون "+
+      "من المتصفح وجرّب تاني، أو سمّع واكشف وقارن من غير تسجيل.");
+    toast("محتاجين إذن الميكروفون عشان نسجل");
+  });
+}
+function stopRecording(){
+  if(mediaRecorder&&recording){
+    try{mediaRecorder.stop()}catch(e){recording=false;renderKeepScroll()}
+  }
 }
 
 /* ================= المصحف الكريم =================
@@ -2881,6 +4496,9 @@ function mushafState(){
   if(m.fs&&m.fa>SURAHS[m.fs-1][1])m.fa=SURAHS[m.fs-1][1];
   if(!(m.font>=21&&m.font<=41))m.font=27;
   if(!(m.khatmas>=0))m.khatmas=0;
+  if(typeof m.reciter!=="string")m.reciter="Alafasy_128kbps";
+  if(!(m.repeat===1||m.repeat===3||m.repeat===5))m.repeat=1;
+  m.continuous=!!m.continuous;
   return m;
 }
 function arabicNum(n){
@@ -2954,8 +4572,12 @@ function loadSurah(s){
     .catch(fail);
 }
 function openSurah(s,a){
+  stopAyahAudio();
   var m=mushafState();
   mushafSurah=s;mushafScrollTo=a||1;
+  tasmeeFrom=a||1;
+  tasmeeTo=Math.min(SURAHS[s-1][1],tasmeeFrom+4);
+  tasmeeRevealed={};
   m.s=s;m.a=a||1;saveStateSoon();
   view="mushaf";render();
   if((a||1)<=1)window.scrollTo({top:0,behavior:"smooth"});
@@ -2986,7 +4608,9 @@ function mushafSourceNote(){
     '<a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل (Tanzil)</a>'+
     ' — نسخة موثقة من غير أي تعديل. كل سورة بتتحمّل أول ما تفتحها بس، '+
     'وبعدها بتتخزن على جهازك فتقرأها بعد كده من غير نت. '+
-    'موضع قراءتك بيتحفظ على جهازك أنت بس.</p>';
+    'موضع قراءتك بيتحفظ على جهازك أنت بس. '+
+    'صوت الآية بصوت القارئ من EveryAyah، وصوت الكلمة لوحدها من '+
+    'شبكة Quran.com — والاتنين بيتحمّلوا من النت أول مرة تسمعهم.</p>';
 }
 function vMushafList(){
   var m=mushafState(),pr=mushafProgress(),f=furthestIdx();
@@ -3000,7 +4624,8 @@ function vMushafList(){
   return '<section class="card mushaf-hero"><div class="orn" aria-hidden="true">۞ ۞ ۞</div>'+
     "<h2>المصحف الكريم</h2>"+
     '<p class="lede">اقرأ القرآن الكريم بالرسم العثماني واختم على مهلك — '+
-    "موضعك بيتحفظ لوحده على جهازك، وكل ما تخلّص جزء هيتعلّم في ختمة القرآن."+
+    "موضعك بيتحفظ لوحده على جهازك، وكل ما تخلّص جزء هيتعلّم في ختمة القرآن. "+
+    "وجوّه كل سورة تقدر تسمع الآية أو الكلمة لوحدها بصوت قارئ، وتسمّع لنفسك الآيات مخفية وتكشفها للمقارنة."+
     (m.khatmas?"<br>أتممت <b>"+m.khatmas+"</b> "+
       (m.khatmas===1?"ختمة":"ختمات")+" من هنا — تقبل الله.":"")+"</p>"+
     '<button class="btn mushaf-continue" type="button" data-mushaf-continue="1">'+
@@ -3072,9 +4697,23 @@ function vMushafReader(s){
     var jz=juzOf(s,a);
     if(a>1&&JUZ_STARTS[jz-1][0]===s&&JUZ_STARTS[jz-1][1]===a)
       html+='<span class="juz-mark">بداية الجزء '+jz+"</span>";
-    html+='<span class="ayah'+(s===m.s&&a===m.a?" current":"")+'" id="ayah-'+a+
+    var hidden=mushafMode==="tasmee"&&a>=tasmeeFrom&&a<=tasmeeTo&&
+      !tasmeeRevealed[a];
+    var inner;
+    if(mushafMode==="words"){
+      inner=text.split(" ").map(function(w,wi){
+        return '<span class="word" data-word-ayah="'+a+'" data-word-idx="'+
+          (wi+1)+'" role="button" tabindex="0" aria-label="اسمع الكلمة '+
+          esc(w)+'">'+esc(w)+"</span>";
+      }).join(" ");
+    }else inner=esc(text);
+    html+='<span class="ayah'+(s===m.s&&a===m.a?" current":"")+
+      (hidden?" hidden-ayah":"")+'" id="ayah-'+a+
       '" data-ayah="'+a+'" tabindex="0" role="button" aria-label="الآية '+a+
-      " من سورة "+su[0]+' — اضغط لحفظ موضعك عندها">'+esc(text)+
+      " من سورة "+su[0]+
+      (hidden?' — مخفية للتسميع، اضغط عشان تكشفها':
+        ' — اضغط لحفظ موضعك عندها')+
+      '"><span class="ayah-text">'+inner+"</span>"+
       ' <span class="ayah-end" aria-hidden="true">۝'+arabicNum(a)+"</span></span> ";
   }
   html+="</div>";
@@ -3082,7 +4721,7 @@ function vMushafReader(s){
     '<button class="btn" type="button" data-mushaf-finish="1">أنهيت سورة '+su[0]+
       " — السورة اللي بعدها ‹</button>":
     '<button class="btn" type="button" data-mushaf-finish="1">أنهيت سورة الناس — إتمام الختمة ✓</button>';
-  return tools+head+html+
+  return tools+head+mushafControlsHTML(s)+html+
     '<div class="btnrow" style="justify-content:center">'+finish+
     '<button class="btn ghost" type="button" data-mushaf-list="1">قائمة السور والأجزاء</button></div>'+
     mushafSourceNote()+"</section>";
@@ -3120,6 +4759,7 @@ function resetKhatma(){
   toast("بدأت ختمة جديدة من سورة الفاتحة — بالتوفيق");
 }
 function bindMushaf(app){
+  bindMushafAudio(app);
   app.querySelectorAll("[data-mushaf-continue]").forEach(function(el){
     el.addEventListener("click",function(){
       var m=mushafState();openSurah(m.s||1,m.a||1);
@@ -3198,13 +4838,21 @@ function bindMushaf(app){
     if(announce)toast("اتحفظ موضعك: سورة "+su[0]+"، الآية "+a+" ✓");
   }
   app.querySelectorAll(".ayah").forEach(function(el){
-    el.addEventListener("click",function(){
-      markAyah(+el.getAttribute("data-ayah"),true);
-    });
+    function activate(){
+      var a=+el.getAttribute("data-ayah");
+      if(el.classList.contains("hidden-ayah")){
+        tasmeeRevealed[a]=true;markAyah(a,false);renderKeepScroll();
+        toast("اتكشفت الآية "+a+" — قارنها بتسميعك");
+        return;
+      }
+      markAyah(a,true);
+      var playBtn=app.querySelector("[data-audio-play]");
+      if(playBtn)playBtn.textContent="▶ اسمع الآية "+a;
+    }
+    el.addEventListener("click",activate);
     el.addEventListener("keydown",function(e){
       if(e.key==="Enter"||e.key===" "){
-        e.preventDefault();
-        markAyah(+el.getAttribute("data-ayah"),true);
+        e.preventDefault();activate();
       }
     });
   });
@@ -3228,7 +4876,7 @@ function bindMushaf(app){
             if(!best||a<best)best=a;
           }
         });
-        if(best&&best!==mushafState().a)markAyah(best,false);
+        if(best&&!audioPlaying&&best!==mushafState().a)markAyah(best,false);
       },{rootMargin:"-25% 0px -60% 0px"});
       window.__mushafObs=obs;
       app.querySelectorAll(".ayah").forEach(function(el){obs.observe(el)});
@@ -3260,7 +4908,8 @@ var VIEWS={dedication:vDedication,year:vYear,month:vMonth,week:vWeek,day:vDay,
   "adhkar-sleep":function(){return vAdhkarCat("sleep")},
   "adhkar-wake":function(){return vAdhkarCat("wake")},
   habits:vHabits,expenses:vExpenses,goals:vGoals,ramadan:vRamadan,notes:vNotes,
-  mushaf:vMushaf,
+  mushaf:vMushaf,qada:vQada,challenges:vChallenges,library:vLibrary,
+  journal:vJournal,timelog:vTimelog,report:vReport,
   more:vMore};
 /* صفحة لكل قسم أذكار (بما فيها الأقسام الجديدة) */
 Object.keys(ADHKAR_CATS).forEach(function(k){
@@ -3269,7 +4918,8 @@ Object.keys(ADHKAR_CATS).forEach(function(k){
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
     return '<button type="button" class="navitem" data-goto="'+n[0]+'" '+
-      ((view===n[0]||(n[0]==="adhkar"&&view.indexOf("adhkar")===0&&view!=="mushaf"))?'aria-current="page"':"")+'>'+
+      ((view===n[0]||(n[0]==="adhkar"&&view.indexOf("adhkar")===0&&view!=="mushaf")||
+        (n[0]==="more"&&["qada","challenges","library","journal","timelog","report"].indexOf(view)>=0))?'aria-current="page"':"")+'>'+
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+n[2]+"</svg>"+
       "<span>"+n[1]+"</span></button>";
   }).join("");
@@ -3287,6 +4937,9 @@ function renderKeepScroll(){
 }
 function goto(v){
   if(v==="mushaf")mushafSurah=0;   /* زر «المصحف» في الشريط يفتح قائمة السور */
+  if(v!=="mushaf")stopAyahAudio();
+  if(v==="journal"&&!journalSel)journalSel=todayParts();
+  if(v==="timelog"&&!timeSel)timeSel=todayParts();
   view=v;render();window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -3382,7 +5035,7 @@ function bindView(){
   if(ae)ae.addEventListener("click",function(){
     var mk=ymKey(expYear,expMonth);
     if(!state.expenses[mk])state.expenses[mk]=[];
-    state.expenses[mk].push({name:"",amount:"",cat:EXP_CATS[1]});render()});
+    state.expenses[mk].push({name:"",amount:"",cat:EXP_CATS[1],date:todayKey()});render()});
   app.querySelectorAll("[data-exp]").forEach(function(el){
     el.addEventListener("input",function(){
       var p=el.getAttribute("data-exp").split(":");
@@ -3573,6 +5226,7 @@ function bindView(){
   if(im)im.addEventListener("click",function(){document.getElementById("import-file").click()});
   var mi=document.getElementById("more-import");
   if(mi)mi.addEventListener("click",function(){document.getElementById("import-file").click()});
+  bindGrowth(app);
   bindMushaf(app);
 }
 
@@ -3581,7 +5235,7 @@ function exportData(){
   var t=todayParts(),st=ensureSettings();
   st.lastBackup=key(t.y,t.m,t.d);st.backupSnooze="";
   saveState();
-  var payload={app:"khatwa-kol-youm",version:4,
+  var payload={app:"khatwa-kol-youm",version:5,
     exportedAt:new Date().toISOString(),state:state};
   var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   var a=document.createElement("a");
@@ -3611,7 +5265,7 @@ document.getElementById("import-file").addEventListener("change",function(ev){
       if(data.registration&&data.registration.name&&!state.fields["owner:name"])
         state.fields["owner:name"]=data.registration.name;
       if(!state.theme)state.theme={primary:DEFAULT_THEME.primary,accent:DEFAULT_THEME.accent,dark:DEFAULT_THEME.dark};
-      ensureSettings();
+      ensureSettings();ensureGrowth();
       applyTheme();applyAppearance();saveState();scheduleNotifications();
       view="day";
       render();
