@@ -441,14 +441,43 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 .mushaf-loading{text-align:center;padding:44px 20px;font-family:"Amiri",serif;font-size:24px;line-height:2}
 
 
-/* ---------- محاسبة النفس وتطويرك: قضاء وتحديات وكتب ومفكرتي ووقت وتقرير ---------- */
-.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:760px){.hub-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:380px){.hub-grid{grid-template-columns:1fr}}
-.hub-card{text-align:start;border:1.5px solid var(--line);border-top:4px solid var(--gold);
-  border-radius:16px;background:var(--field);padding:15px 16px;min-height:104px;width:100%}
-.hub-card b{display:block;font-size:17.5px;color:var(--red);margin-bottom:4px;line-height:1.5}
-.hub-card span{display:block;font-size:13.5px;color:var(--muted);line-height:1.8}
+/* ---------- شبكة بطاقات الأقسام في الرئيسية (اليوم) ---------- */
+:root{--tile-amt:100%;--tile-base:#fff;--tile-ink-amt:100%}
+@media(prefers-color-scheme:dark){
+  :root{--tile-amt:26%;--tile-base:#171310;--tile-ink-amt:42%}
+}
+html[data-mode="dark"]{--tile-amt:26%;--tile-base:#171310;--tile-ink-amt:42%}
+html[data-mode="light"]{--tile-amt:100%;--tile-base:#fff;--tile-ink-amt:100%}
+.home-grid-sec{margin-bottom:16px}
+.home-grid-sec>h2{font-size:21px;margin:2px 2px 12px}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;text-align:center;width:100%;min-height:150px;padding:20px 12px 16px;
+  border:1px solid color-mix(in srgb,var(--tile-ink) 14%,transparent);
+  border-radius:26px;color:var(--ink);
+  background:color-mix(in srgb,var(--tile) var(--tile-amt),var(--tile-base));
+  box-shadow:0 6px 18px rgba(60,35,10,.07)}
+.home-tile:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){.home-tile:active{transform:none}}
+.home-tile .tile-ic{width:58px;height:58px;flex:none;border-radius:19px;
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--tile-chip) var(--tile-amt),var(--tile-base));
+  color:color-mix(in srgb,var(--tile-ink) var(--tile-ink-amt),#fff)}
+.home-tile .tile-ic svg{width:31px;height:31px}
+.home-tile b{display:block;font-size:20px;font-weight:800;line-height:1.45;max-width:100%}
+.home-tile span.tile-sub{display:block;font-size:13px;font-weight:600;line-height:1.75;
+  color:color-mix(in srgb,currentColor 66%,transparent);max-width:100%}
+@media(max-width:380px){
+  .home-grid{gap:10px}
+  .home-tile{min-height:138px;padding:16px 8px 13px;border-radius:22px}
+  .home-tile b{font-size:18px}
+  .home-tile span.tile-sub{font-size:12px}
+  .home-tile .tile-ic{width:52px;height:52px;border-radius:17px}
+}
+#home-tasks{scroll-margin-top:132px}
+@media(max-width:760px){#home-tasks{scroll-margin-top:178px}}
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.feat-grid{grid-template-columns:1fr}}
 .feat-card{border:1.5px solid var(--line);border-radius:16px;background:var(--field);padding:16px}
@@ -1252,17 +1281,19 @@ function vWeek(){
   "</div></section>";
 }
 
-function dayExtrasHTML(){
-  var html=backupBannerHTML()+
-  '<section class="card no-print"><div class="day-strip two">'+
+function dayStreaksHTML(){
+  return '<section class="card no-print"><div class="day-strip two">'+
     '<div class="strip-box"><b>🔥 '+prayerStreak()+'</b><span>سلسلة الصلاة — يوم متواصل</span></div>'+
     '<div class="strip-box"><b>🔥 '+adhkarStreak()+'</b><span>سلسلة الأذكار — يوم متواصل</span></div>'+
   '</div><div class="btnrow" style="justify-content:center">'+
     '<button class="btn ghost small" type="button" data-goto="more">سلاسل وشارات وإحصائيات وتنبيهات</button>'+
   "</div></section>";
+}
+function dayDhikrHTML(){
+  var html="";
   if(isToday(sel.y,sel.m,sel.d)){
     var item=todaysDhikrItem();
-    html+='<section class="card no-print"><h2>ذكر اليوم — شاركه ولك الأجر</h2>'+
+    html='<section class="card no-print"><h2>ذكر اليوم — شاركه ولك الأجر</h2>'+
       '<p class="lede">'+esc(item[0])+"</p>"+
       '<div class="share-dhikr-box">'+esc(item[1])+"</div>"+
       '<p style="text-align:center"><span class="pill">'+esc(item[2])+"</span></p>"+
@@ -1303,9 +1334,11 @@ function vDay(){
       '<input type="text" data-field="day:'+k+':hour'+idx+'" value="'+esc(fld("day:"+k+":hour"+idx))+
       '" placeholder="…" aria-label="الساعة '+h+'"></div>';
   }).join("");
-  /* الصفحة الرئيسية (اليوم): عدّاد «باقي على رمضان» في أولها من أول رجب */
+  /* الرئيسية (اليوم): فوق التاريخ وعدّاد رمضان ومواقيت الصلاة وذكر
+     اليوم زي ما هم، وتحتّهم شبكة بطاقات كبيرة ملوّنة لكل الأقسام،
+     وبعدها باقي أقسام اليوم زي ما هي من غير ما يتلغي أي حاجة. */
   return (isToday(sel.y,sel.m,sel.d)?ramadanCounterHTML():"")+
-  '<section class="card"><div class="cal-head">'+
+  '<section class="card"><div class="cal-head" style="margin-bottom:0">'+
     '<button class="navbtn" type="button" data-daystep="-1" aria-label="اليوم السابق">›</button>'+
     '<div><h2 style="margin:0">'+dateText(sel.y,sel.m,sel.d)+'</h2>'+
     '<span class="pill">'+hijriText(sel.y,sel.m,sel.d)+'</span> '+
@@ -1315,7 +1348,15 @@ function vDay(){
     '<span class="sp"></span>'+
     (isToday(sel.y,sel.m,sel.d)?"":'<button class="btn ghost small" type="button" data-today="1">النهاردة</button>')+
     '<input type="date" id="day-pick" value="'+k+'" style="width:auto" aria-label="اختر يومًا">'+
-    '<button class="navbtn" type="button" data-daystep="1" aria-label="اليوم التالي">‹</button></div>'+
+    '<button class="navbtn" type="button" data-daystep="1" aria-label="اليوم التالي">‹</button></div></section>'+
+  backupBannerHTML()+
+  '<section class="card"><h2>مواعيد الصلاة</h2>'+prayerHeadHTML()+
+    '<div class="prayer-rows">'+prayers+"</div>"+
+    '<p class="note">اضغط علامة ✓ جنب كل صلاة بعد ما تصليها. '+PRAYER_NOTE+"</p>"+
+    '<hr class="sep"><h3>الأذكار والورد</h3>'+adhkarRows+
+    '<p class="note">اضغط اسم الأذكار عشان تفتح صفحتها وتقرأها، وعلّم ✓ لما تخلصها.</p></section>'+
+  dayDhikrHTML()+homeGridHTML(k)+
+  '<section class="card" id="home-tasks"><h2>مهامي</h2>'+
     textIn("day:"+k+":focus","تركيز اليوم","لو خلصت حاجة واحدة بس النهاردة، تبقى إيه؟")+
     '<h3>أهم 3 مهام</h3><div class="rows">'+
     [1,2,3].map(function(n){
@@ -1323,13 +1364,9 @@ function vDay(){
         tog("day:"+k+":task"+n+":done")+'" aria-label="إنجاز المهمة '+n+'">✓</button>'+
         '<input type="text" data-field="day:'+k+':task'+n+'" value="'+esc(fld("day:"+k+":task"+n))+
         '" placeholder="المهمة '+n+'" aria-label="المهمة '+n+'"></div>';
-    }).join("")+"</div></section>"+growthHubHTML()+dayExtrasHTML()+installCardHTML()+
+    }).join("")+"</div></section>"+dayStreaksHTML()+
   '<section class="card"><h2>جدول اليوم</h2><div class="rows">'+hours+"</div></section>"+
-  '<section class="card"><h2>مواعيد الصلاة</h2>'+prayerHeadHTML()+
-    '<div class="prayer-rows">'+prayers+"</div>"+
-    '<p class="note">اضغط علامة ✓ جنب كل صلاة بعد ما تصليها. '+PRAYER_NOTE+"</p>"+
-    '<hr class="sep"><h3>الأذكار والورد</h3>'+adhkarRows+
-    '<p class="note">اضغط اسم الأذكار عشان تفتح صفحتها وتقرأها، وعلّم ✓ لما تخلصها.</p></section>'+
+  installCardHTML()+
   '<section class="card"><h2>صحتي النهاردة</h2>'+
     '<h3>الماء (8 أكواب)</h3><div class="chips">'+water+"</div><hr class='sep'>"+
     '<div class="grid3">'+
@@ -3825,15 +3862,17 @@ function reportCopyText(){
   return lines.join("\n");
 }
 
-/* ---------- بطاقة «محاسبة النفس وتطويرك» في صفحة اليوم ---------- */
-function growthHubHTML(){
+/* ---------- شبكة بطاقات الأقسام في الرئيسية (اليوم) ----------
+   بطاقات كبيرة ملوّنة، كل بطاقة بأيقونة واسم واضح ولون هادي مختلف،
+   وضغطة واحدة تفتح قسمها على طول. الوصف الصغير تحت الاسم بيوريك
+   حالتك في القسم (المتبقي في القضاء، إنجاز الأسبوع، وهكذا). */
+function homeGridHTML(dayKey){
   ensureGrowth();
   var s=qadaSums();
   var active=allChallenges().filter(function(ch){
     var pr=challengeProgress(ch);return pr.started&&!pr.complete});
   var chToday=active.filter(function(ch){
     return challengeProgress(ch).today}).length;
-  var lib=libraryStats();
   var firstLib=null;
   state.library.forEach(function(b){
     if(!firstLib&&(parseFloat(b.total)||0)>(parseFloat(b.current)||0))
@@ -3841,32 +3880,88 @@ function growthHubHTML(){
   });
   var libPct=firstLib&&parseFloat(firstLib.total)?
     Math.round((parseFloat(firstLib.current)||0)/parseFloat(firstLib.total)*100):0;
-  var cards=[
-    ["qada","قضاء الصلوات الفائتة",
-      s.total?("المتبقي "+s.rem+" صلاة — قضيت النهاردة "+s.today):
-        "قدّر اللي فاتك وتابع قضاءه صلاة صلاة"],
+  var ms=mushafState();
+  var tasksDone=[1,2,3].filter(function(n){
+    return tog("day:"+dayKey+":task"+n+":done")}).length;
+  var adhkarDone=(tog("day:"+dayKey+":dhikr:أذكار الصباح")?1:0)+
+    (tog("day:"+dayKey+":dhikr:أذكار المساء")?1:0);
+  var t=todayParts(),expSum=0,expT=expTotals(ymKey(t.y,t.m));
+  Object.keys(expT).forEach(function(c){expSum+=expT[c]});
+  var inRamadan=hijriOf(t.y,t.m,t.d).month===9;
+  /* [القسم, الاسم, الوصف, لون الخلفية, لون الأيقونة, لون مربع الأيقونة, الأيقونة] */
+  var tiles=[
+    ["mushaf","المصحف",
+      ms.s?("كمّل من سورة "+SURAHS[ms.s-1][0]+" — آية "+ms.a):
+        "اقرأ وسمّع وكمّل ختمتك",
+      "#e2eef2","#20705a","#cfe3ea",
+      '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9.5 3v18"/><path d="m13.8 8.2 2.7 2.8-2.7 2.8-2.7-2.8z"/>'],
+    ["report","محاسبة النفس",
+      "إنجاز آخر ٧ أيام: "+reportData().score+"٪",
+      "#e9f0dd","#4a7a3a","#d9e6c6",
+      '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4M12 16h2.5"/>'],
+    ["scroll:home-tasks","مهامي",
+      tasksDone?("خلّصت "+tasksDone+" من أهم 3 مهام"):
+        "تركيزك وأهم 3 مهام النهاردة",
+      "#dcecfb","#2f6690","#c2dcf7",
+      '<path d="m4 6 1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9"/>'],
+    ["adhkar","أذكاري",
+      adhkarDone===2?"خلّصت أذكار الصباح والمساء ✓":
+        "أذكار الصباح والمساء وأذكار نبوية",
+      "#f3e2f0","#8a4b7d","#ead0e6",
+      '<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.55" stroke-width="2.8"/><path d="M12 16.5V20M9.5 20h5"/>'],
+    ["expenses","أموالي",
+      expSum>0?("مصروفات الشهر ده: "+money(expSum)):
+        "تابع مصروفاتك ودخلك وادخارك",
+      "#dff2e4","#1e7a4f","#c6e7d2",
+      '<path d="M5 7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="16.5" cy="13" r="1.2" fill="currentColor" stroke="none"/>'],
     ["challenges","التحديات",
       active.length?(active.length+" تحدي شغال — خلّصت "+chToday+
-        " منهم النهاردة"):"تحديات جاهزة تشجعك على الاستمرار"],
-    ["library","الكتب والدورات",
-      firstLib?("«"+firstLib.title+"» — وصلت "+libPct+"٪"):
-        "تابع قراءتك ودوراتك بنسبة إنجاز"],
+        " منهم النهاردة"):"تحديات جاهزة تشجعك على الاستمرار",
+      "#d9f0ec","#177e74","#bfe6df",
+      '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3.2 3M16 5h3a3 3 0 0 1-3.2 3"/><path d="M12 13v4M8.5 20.5h7M10 17h4l.6 3.5H9.4z"/>'],
     ["journal","مفكرتي",
       journalHas(todayKey())?"كتبت يومية النهاردة ✓":
-        "اكتب يومياتك وأفكارك بتاريخ كل يوم"],
+        "يومياتك وأفكارك بتاريخ كل يوم",
+      "#e3ddf9","#5b4fa6","#d0c6f2",
+      '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
+    ["year","تقويمي",
+      "تقويم ميلادي وهجري ومناسبات وإجازات",
+      "#f6e3f4","#9a3d8f","#efcfee",
+      '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>'],
+    ["library","الكتب والدورات",
+      firstLib?("«"+firstLib.title+"» — وصلت "+libPct+"٪"):
+        "تابع قراءتك ودوراتك بنسبة إنجاز",
+      "#fdeeda","#b06a1e","#fadfc0",
+      '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>'],
+    ["qada","قضاء الصلوات",
+      s.total?("المتبقي "+s.rem+" صلاة — قضيت النهاردة "+s.today):
+        "قدّر اللي فاتك وتابع قضاءه صلاة صلاة",
+      "#fbe7e4","#b04a3e","#f6d2cc",
+      '<path d="M12 2v2"/><path d="M12 4c.8 2.2 5 3.6 5 7v2H7v-2c0-3.4 4.2-4.8 5-7z"/><path d="M4 21v-8M20 21v-8M4 13h16M3 21h18M9.5 21v-3.5a2.5 2.5 0 0 1 5 0V21"/>'],
     ["timelog","مراقبة الوقت",
       timelogTotal(todayKey())?("سجلت النهاردة "+
         fmtMins(timelogTotal(todayKey()))):
-        "اعرف يومك بيروح في إيه بتسجيل سريع"],
-    ["report","محاسبة النفس الأسبوعية",
-      "إنجاز آخر ٧ أيام: "+reportData().score+
-        "٪ — صلاة وأذكار وعادات ومصروفات"]
+        "اعرف يومك بيروح في إيه بتسجيل سريع",
+      "#e0e7f5","#3d5a99","#c9d5ef",
+      '<path d="M7 3h10M7 21h10M8 3v2.5c0 3 4 3.8 4 6.5s-4 3.5-4 6.5V21M16 3v2.5c0 3-4 3.8-4 6.5s4 3.5 4 6.5V21"/>'],
+    ["ramadan","رمضان",
+      inRamadan?"رمضان كريم — تابع صيامك وختمتك":
+        "الاستعداد والختمة ومتابعة الصيام",
+      "#fdf3d7","#9a7414","#f7e6b0",
+      '<path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/><path d="m17.8 2.8.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>']
   ];
-  return '<section class="card no-print"><h2>محاسبة النفس وتطويرك</h2>'+
-    '<p class="lede">علاقتك بربنا وتطوير نفسك وتنظيم حياتك، كل ده في مكان واحد.</p>'+
-    '<div class="hub-grid">'+cards.map(function(c){
-      return '<button type="button" class="hub-card" data-goto="'+c[0]+'">'+
-        "<b>"+c[1]+"</b><span>"+esc(c[2])+"</span></button>";
+  return '<section class="home-grid-sec no-print" aria-label="أقسام خطوة كل يوم">'+
+    '<h2>أقسامك</h2><div class="home-grid">'+tiles.map(function(c){
+      var act=c[0].indexOf("scroll:")===0?
+        'data-scroll-to="'+c[0].slice(7)+'"':'data-goto="'+c[0]+'"';
+      return '<button type="button" class="home-tile" '+act+
+        ' aria-label="افتح قسم '+c[1]+'" style="--tile:'+c[3]+
+        ';--tile-ink:'+c[4]+';--tile-chip:'+c[5]+'">'+
+        '<span class="tile-ic" aria-hidden="true">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+        'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
+        c[6]+"</svg></span><b>"+c[1]+'</b><span class="tile-sub">'+
+        esc(c[2])+"</span></button>";
     }).join("")+"</div></section>";
 }
 
